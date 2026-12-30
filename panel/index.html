@@ -18,33 +18,41 @@ code,.kod{font:13px/1.55 "JetBrains Mono",Consolas,monospace}
 button,.knapp{font:600 16px Rajdhani,sans-serif;letter-spacing:.04em;min-height:44px;padding:0 16px;border:1px solid var(--bla);border-radius:6px;background:#0b1f4d;color:#fff;cursor:pointer;display:inline-grid;place-items:center;text-decoration:none}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}[hidden]{display:none!important}
 .hall{position:relative;background:radial-gradient(60% 70% at 50% 45%,#0a2347,#030817 75%);isolation:isolate}
-.topp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-bottom:14px}.topp h1{font-size:32px;margin-inline-end:auto}#farsk{color:var(--dim)}
-.faser{list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 6px;padding:0;color:var(--dim)}.faser li{display:flex;align-items:center;gap:8px;font-size:17px}.faser svg{width:22px}.faser .nu{color:var(--cyan)}
-#lage{color:var(--dim);max-width:80ch}#rubrik{font-size:24px;margin:16px 0 4px}
-.scen{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr) 164px 200px;gap:clamp(40px,3.6vw,64px);align-items:center;margin-top:26px}#hall .in{max-width:1480px}
+.hall{padding-block:14px 0;padding-inline:0}.hall .topp{padding-inline:max(2vw,16px)}.topp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-bottom:14px}.topp h1{font-size:32px;margin-inline-end:auto}#farsk{color:var(--dim)}
+.nulage{padding-block:26px}#rubrik{font-size:28px;margin:0 0 4px}#lage{color:var(--dim);max-width:80ch}
+.duk{position:relative;overflow:hidden}.duk.stor{overflow-x:auto}.duk.liten:not(.stor){cursor:zoom-in}
+.scen{position:relative;width:1500px;transform-origin:0 0;padding:58px 24px 26px;display:grid;grid-template-columns:212px minmax(0,1fr) 150px 218px;column-gap:62px;align-items:center;isolation:isolate}
+.scen .r,.scen h3,.scen .knapp{text-transform:uppercase;letter-spacing:.09em}
+#fond{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 #ledning{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}#ledning path{fill:none;stroke-linecap:round}
-.gl{stroke-width:9;opacity:.16}.ka{stroke-width:2;opacity:.55}.st{stroke-width:2.5;stroke-dasharray:3 15;animation:streck 1.1s linear infinite}.slack .gl{opacity:.05}.slack .ka{opacity:.22}.slack .st{display:none}.arb .gl{opacity:.35}.arb .st{stroke:#fff;stroke-dasharray:14 22;animation-duration:.7s}
-.kort{border:2px solid var(--bla);border-radius:10px;background:linear-gradient(160deg,#0c2354,#060f28);box-shadow:0 0 28px #2b6bff66,inset 0 0 22px #2b6bff2e;padding:18px;display:grid;gap:12px;align-content:start;overflow-wrap:anywhere}
-.kort h3{font-size:24px}.kort .r{color:#8fb4ff;font-size:16px}.marke{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:500}.marke svg{width:28px;flex:none}
-.kort dl{margin:0;display:grid;gap:6px;font-size:15px}.kort dt{color:var(--dim);font-size:14px}.kort dd{margin:0}
-.maskin{position:relative;padding:3px;background:linear-gradient(180deg,#2c6a86,#17405c 40%,#2c6a86);clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 34px,100% calc(100% - 34px),calc(100% - 34px) 100%,34px 100%,0 calc(100% - 34px),0 34px)}
-.maskin>div{background:linear-gradient(#051022,#071a30);clip-path:inherit;padding:20px 30px 18px}
-.maskin header{text-align:center;margin-bottom:10px}.maskin header .r{display:block;font-size:24px}.maskin header span+span{color:var(--cyan);font-size:16px}
-.roll{display:grid;grid-template-columns:54px 112px minmax(0,1fr) 128px;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #14304c}
-.ikon{width:54px;height:54px;border-radius:50%;border:2px solid #2d5e70;display:grid;place-items:center;color:#5d8d9c;background:#06182a}.ikon svg{width:30px}
-.klar .ikon{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px #5fefe355}.arbetar .ikon{border-color:#fff;color:#fff;animation:puls 1.5s infinite;background:#0d4451}
-.roll .r{font-size:17px}.roll .r+.r{color:var(--dim)}.arbetar .r+.r,.klar .r+.r{color:var(--cyan)}
-.kod{margin:0;border:1px solid #1d4358;border-radius:4px;background:#040d1b;padding:7px 10px;min-height:76px;color:#9fc3d6;overflow:hidden}.kod span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vantar .kod{color:#61788f}
+.gl{stroke-width:11;opacity:.18}.ka{stroke-width:2.2;opacity:.7}.st{stroke-width:2.5;stroke-dasharray:3 15;animation:streck 1.1s linear infinite}.slack .gl{opacity:.06}.slack .ka{opacity:.3}.slack .st{display:none}.arb .gl{opacity:.4}.arb .st{stroke:#fff;stroke-dasharray:14 22;animation-duration:.7s}
+.faser{list-style:none;display:flex;gap:30px;margin:0;padding:0;position:absolute;left:24px;top:14px;color:#7f9be0}.faser li{display:flex;align-items:center;gap:9px;font-size:17px}.faser svg{width:21px}.faser .nu{color:var(--cyan)}
+.kort{border:2px solid #4f8dff;border-radius:12px;background:linear-gradient(160deg,#0d2765,#060f2c 70%);box-shadow:0 0 14px #4f8dffcc,0 0 60px #2b6bff88,inset 0 0 26px #2b6bff44;padding:16px;display:grid;gap:12px;align-content:start;overflow-wrap:anywhere;min-height:392px}
+.kort .inre{border:1px solid #2a4c96;border-radius:8px;background:#0a1b4488;padding:14px 12px;display:grid;gap:12px;align-content:start}
+.kort h3{font-size:22px;font-weight:500;text-transform:none;letter-spacing:.01em;font-family:Barlow,sans-serif;line-height:1.25}.kort .r{color:#6f9dff;font-size:15px}.marke{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:500}.marke svg{width:30px;flex:none;color:#5b95ff}
+.kort dl{margin:0;display:grid;gap:9px;font-size:15px}.kort dt{color:#7f9be0;font-size:14px}.kort dd{margin:0}.kort .knapp{background:#1d50d6;border-color:#5f95ff;margin-top:auto}.kort code{border:1px solid #2a4c96;border-radius:4px;padding:5px 7px;display:block}
+.kort:first-of-type{transform:perspective(800px) rotateY(13deg)}#pr{transform:perspective(800px) rotateY(-13deg)}
+.maskin{position:relative;padding:3px;background:linear-gradient(180deg,#3a86a4,#1a4561 40%,#3a86a4);clip-path:polygon(24px 34px,130px 34px,158px 0,calc(100% - 158px) 0,calc(100% - 130px) 34px,calc(100% - 24px) 34px,100% 60px,100% calc(100% - 28px),calc(100% - 28px) 100%,28px 100%,0 calc(100% - 28px),0 60px)}
+.maskin>div{background:linear-gradient(#071a2e,#030b18 22%,#051426);clip-path:inherit;padding:12px 24px 16px}
+.maskin header{text-align:center;margin-bottom:16px}.maskin header .r{display:block;font-size:22px}.maskin header .r+.r{color:var(--cyan);font-size:16px}
+.roll{display:grid;grid-template-columns:60px 122px minmax(0,1fr) 138px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #14304c}
+.ikon{width:60px;height:60px;border-radius:50%;border:2px solid #37768a;display:grid;place-items:center;color:#76afbd;background:#06182a}.ikon svg{width:34px}
+.klar .ikon{border-color:var(--cyan);color:#c8fffa;box-shadow:0 0 16px #5fefe388,inset 0 0 12px #5fefe333}.arbetar .ikon{border-color:#fff;color:#fff;animation:puls 1.5s infinite;background:#0d4451}
+.roll .r{font-size:16px}.roll .r+.r{color:#7fb3bf;font-size:15px;letter-spacing:.03em}.arbetar .r+.r,.klar .r+.r{color:var(--cyan)}
+.kod{margin:0;border:1px solid #245068;border-radius:4px;background:#040d1b;padding:6px 8px;min-height:74px;color:#a9d3e4;overflow:hidden;counter-reset:rad}.kod span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;counter-increment:rad}.kod span::before{content:counter(rad,decimal-leading-zero);color:#56718c;margin-inline-end:10px}.vantar .kod{color:#7089a3}
 .arbetar .kod span{animation:rad .5s steps(20) backwards}.arbetar .kod span:nth-child(2){animation-delay:.5s}.arbetar .kod span:nth-child(3){animation-delay:1s}.arbetar .kod span:last-child::after{content:"▍";color:var(--cyan);animation:blink 1s steps(2) infinite}
-.prickar{display:flex;align-items:center}.prickar i{width:26px;height:26px;border-radius:50%;border:2px solid #2d5e70;flex:none;display:grid;place-items:center;color:#4d7887}.prickar i svg{width:15px}.prickar i+i{margin-inline-start:8px;position:relative}.prickar i+i::before{content:"";position:absolute;inset-inline-end:100%;width:8px;border-top:2px solid #2d5e70}
+.prickar{display:flex;align-items:center}.prickar i{width:27px;height:27px;border-radius:50%;border:2px solid #37768a;flex:none;display:grid;place-items:center;color:#5d93a2}.prickar i svg{width:15px}.prickar i+i{margin-inline-start:10px;position:relative}.prickar i+i::before{content:"";position:absolute;inset-inline-end:100%;width:10px;border-top:2px solid #37768a}
 .prickar .pa{border-color:var(--cyan);color:var(--cyan)}.prickar i.pa+.pa::before{border-color:var(--cyan)}.prickar .gar{border-color:#fff;color:#fff;animation:puls 1.5s infinite}
-.matare{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border:1px solid #1d4358;border-radius:6px;background:#040d1b;padding:10px 14px;margin-top:12px}.matare div{border-inline-start:1px solid #1d4358;padding-inline-start:12px}.matare div:first-child{border:0;padding:0}
-.matare span{font-size:14px;color:var(--dim);display:block}.matare b{font:600 22px/1.2 Rajdhani,sans-serif;color:var(--cyan)}.matare svg{display:block;width:100%;height:26px}
-.grind{border:2px solid var(--guld);border-radius:8px;padding:14px 12px;color:var(--guld);background:linear-gradient(#1b1503,#0c0a05);box-shadow:0 0 24px #ffc23d44;display:grid;gap:12px;justify-items:center;position:relative}
-.grind::before{content:"";position:absolute;inset:-9px;border-radius:12px;border:7px solid;border-image:repeating-linear-gradient(-45deg,#ffc23d 0 8px,#171204 8px 16px) 7;opacity:.55;pointer-events:none}
-.grind h3{font-size:20px;text-align:center}.grind h3+.r{margin-top:-10px;font-size:16px}.grind>svg{width:40px}.grind ul{list-style:none;margin:0;padding:10px;border:1px solid #6b5216;border-radius:6px;font-size:15px;line-height:1.3;display:grid;gap:8px;width:100%}.grind li{display:grid;grid-template-columns:18px 1fr;gap:4px}.grind li:not(.ok){color:#b89a55}
-.dom{border:1px solid var(--guld);border-radius:6px;padding:8px;width:100%;text-align:center;font-size:17px}.grind.oppen .dom{background:var(--guld);color:#171204}.grind.rod .dom{border-color:var(--larm);color:var(--larm)}
-.rader{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}.rader li{display:grid;grid-template-columns:20px 1fr;gap:6px}.rader li.ok::before{content:"✓";color:var(--bra);font-weight:700}.rader li::before{content:"○";color:var(--dim)}.rader li.nej::before{content:"✕";color:var(--larm)}
+.insyn{text-align:center;font-size:15px;color:#9fd9e0;margin:8px 0 6px}
+.matare{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border:1px solid #245068;border-radius:6px;background:#040d1b;padding:8px 14px}.matare div{border-inline-start:1px solid #245068;padding-inline-start:12px}.matare div:first-child{border:0;padding:0}
+.matare span{font:600 14px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7fb3bf;display:block}.matare b{font:600 22px/1.2 Rajdhani,sans-serif;color:var(--cyan)}.matare svg{display:block;width:100%;height:26px}
+.grind{align-self:center;margin-inline:-14px;min-height:500px;padding:20px 14px 16px;color:var(--guld);position:relative;display:grid;gap:12px;justify-items:center;grid-template-rows:auto auto auto 1fr auto;background:linear-gradient(#1d1604,#0b0903 75%,#3a2a05);clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%,0 20px);box-shadow:none}
+.grind::before,.grind::after{content:"";position:absolute;top:20px;bottom:0;width:8px;background:repeating-linear-gradient(-45deg,#ffc23d 0 9px,#171204 9px 18px)}.grind::before{left:0}.grind::after{right:0}
+.grind h3{font-size:18px;text-align:center}.grind h3+.r{margin-top:-10px;font-size:15px;color:#d9a93e}.grind>svg{width:44px}.grind ul{list-style:none;margin:0;padding:12px 8px;border:1px solid #a77c1d;border-radius:6px;font-size:14px;line-height:1.3;display:grid;gap:14px;align-content:start;width:100%;box-shadow:inset 0 0 18px #ffc23d22}.grind li{display:grid;grid-template-columns:16px 1fr;gap:4px}.grind li:not(.ok){color:#c4a55e}
+.dom{border:1px solid var(--guld);border-radius:6px;padding:9px 4px;width:100%;text-align:center;font-size:15px;margin-top:auto;box-shadow:0 0 14px #ffc23d44}.grind.oppen .dom{background:var(--guld);color:#171204}.grind.rod .dom{border-color:var(--larm);color:var(--larm)}
+.rader{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}.rader li{display:grid;grid-template-columns:20px 1fr;gap:6px}.rader li.ok::before{content:"✓";color:#04140b;background:var(--bra);border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}.rader li::before{content:"○";color:#7f9be0}.rader li.nej::before{content:"✕";color:var(--larm)}
+.bot{display:flex;align-items:center;gap:8px;font-size:15px}.bot svg{width:26px;color:var(--cyan)}.bot span+span{border:1px solid #2a4c96;border-radius:99px;padding:0 8px;font-size:13px}
+.motto{grid-column:1/-1;justify-self:center;margin-top:26px;border:1px solid #2f6f86;border-radius:6px;padding:8px 26px;display:flex;align-items:center;gap:22px;color:#9fd9e0;font-size:18px;background:#040d1b}.motto svg{width:40px;color:var(--cyan)}
 .logik{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px}
 .tankar{margin:0;display:grid;gap:18px}.tankar dt{color:var(--dim)}.tankar dd{margin:0;font-size:18px;max-width:62ch}
 .regler{margin:0;padding:0;list-style:none}.regler li{padding:10px 12px;border-top:1px solid var(--line)}.regler li.galler{background:#0d4451;border-radius:4px;font-weight:600;box-shadow:inset 0 0 0 1px var(--cyan)}
@@ -58,35 +66,35 @@ button,.knapp{font:600 16px Rajdhani,sans-serif;letter-spacing:.04em;min-height:
 table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-weight:500;color:var(--dim)}th,td{padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}td div+div{margin-top:3px}.hel{white-space:nowrap}.saknas{color:var(--dim)}.bra{color:var(--bra)}.fel{color:var(--larm)}
 .logg{list-style:none;margin:0;padding:0}.logg li{display:grid;grid-template-columns:7.5em 9em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}.logg time,.logg .var,.logg p+p{color:var(--dim)}.logg p+p{max-width:70ch}
 @keyframes streck{to{stroke-dashoffset:-72}}@keyframes flode{to{background-position-x:28px}}@keyframes puls{0%{box-shadow:0 0 0 0 #5fefe3aa}100%{box-shadow:0 0 0 12px #5fefe300}}@keyframes blink{50%{opacity:0}}@keyframes rad{from{max-width:0}to{max-width:100%}}
-@media(min-width:1281px){.scen>.kort:first-of-type{transform:perspective(900px) rotateY(9deg)}.scen>.kort:last-of-type{transform:perspective(900px) rotateY(-9deg)}}
-@media(max-width:1280px){.scen{grid-template-columns:minmax(0,1fr);gap:46px}.grind{width:min(100%,360px);margin:auto}.scen>.kort{width:min(100%,460px);margin:auto}}
 @media(max-width:900px){.bana{grid-template-columns:minmax(0,1fr) auto}.bana .ror{grid-column:1/-1;grid-row:2}.stationer{display:none}}
 @media(max-width:820px){.logik{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.maskin>div{padding:20px 12px 16px 22px}.roll{grid-template-columns:48px minmax(0,1fr) auto;gap:8px 12px}.ikon{width:48px;height:48px}.kod{grid-column:1/-1;grid-row:2;min-height:0}.prickar i{width:22px;height:22px}.prickar i svg{width:12px}.prickar i+i{margin-inline-start:7px}.prickar i+i::before{width:7px}
-.matare{grid-template-columns:repeat(2,minmax(0,1fr))}.matare div{border:0;padding:0}.ror{grid-template-columns:22px repeat(7,minmax(0,1fr) 22px)}.ror span{width:22px;height:22px}.logg li{grid-template-columns:auto 1fr}.logg li>div{grid-column:1/-1}
+@media(max-width:640px){.topp{gap:4px 8px}.topp h1{font-size:26px;flex-basis:100%}#farsk{margin-inline-end:auto;font-size:15px}.topp button{padding:0 10px;font-size:15px}.ror{grid-template-columns:22px repeat(7,minmax(0,1fr) 22px)}.ror span{width:22px;height:22px}.logg li{grid-template-columns:auto 1fr}.logg li>div{grid-column:1/-1}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--dim);grid-row:1/9}.stack td>*{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
 <main>
-<section class="band hall" id="hall"><div class="in">
-  <div class="topp"><h1>Mjukvaru-fabriken</h1><span id="farsk" role="status">Hämtar läget …</span><button id="spela" hidden>Spela upp flödet</button><button id="installera" hidden>Installera som skrivbordsapp</button></div>
-  <ol class="faser" id="faser" aria-label="Fabrikens faser"></ol>
-  <h2 id="rubrik">Startar fabriken</h2>
-  <p id="lage">Panelen hämtar senaste läget.</p>
-  <div class="scen" id="scen">
+<section class="band hall" id="hall">
+  <div class="topp"><h1>Mjukvaru-fabriken</h1><span id="farsk" role="status">Hämtar läget …</span><button id="zoom" aria-pressed="false" hidden>Zooma in</button><button id="spela" hidden>Spela upp flödet</button><button id="installera" hidden>Installera som skrivbordsapp</button></div>
+  <div class="duk" id="duk"><div class="scen" id="scen">
+    <svg id="fond" aria-hidden="true" viewBox="0 0 1240 760" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#12284a" stroke-width="14"><path d="M250 0v90q0 30 30 30h40M285 0v60q0 24 24 24h20M930 0v90q0 30-30 30M965 0v150M240 760V600q0-30 30-30h50M275 760v-90q0-30 30-30M1000 760V620q0-30-30-30"/></g><g fill="none" stroke="#0e1f3d" stroke-width="2"><path d="M0 90h170l30 30M0 640h150l40-40M1240 90h-150l-40 40M1240 660h-170l-30-30M60 0v50l30 30M1160 760v-60l-40-40M0 700h90M1240 40h-90"/></g></svg>
+    <ol class="faser" id="faser" aria-label="Fabrikens faser"></ol>
     <article class="kort" id="ticket" aria-label="Ticket"></article>
     <div class="maskin" id="maskin"><div>
-      <header><span class="r">AI-fabriken</span><span class="r">Fem roller, helt självgående</span></header>
+      <header><span class="r">AI-fabriken</span><span class="r">Självgående körning</span></header>
       <div id="roller"></div>
+      <p class="insyn r">Insyn</p>
       <div class="matare" id="matare"></div>
     </div></div>
     <section class="grind" id="grind" aria-label="Kvalitetsgrind"></section>
     <article class="kort" id="pr" aria-label="Pull request"></article>
+    <p class="motto r" id="motto"><span>Självgående utveckling.</span><span>Full insyn.</span><span>Bättre mjukvara.</span></p>
     <svg id="ledning" aria-hidden="true"></svg>
-  </div>
-</div></section>
+  </div></div>
+</section>
+
+<section class="band nulage"><div class="in"><h2 id="rubrik">Startar fabriken</h2><p id="lage">Panelen hämtar senaste läget.</p></div></section>
 
 <section class="band gra"><div class="in">
   <h2>En pipeline per ändring</h2>
@@ -130,6 +138,7 @@ kod:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',kolv:'<path d="M9 3h6M10 
 lupp:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/>',dok:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
 start:'<circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/>',bock:'<path d="m5 13 4 4L19 7"/>',varv:'<path d="M19 9a8 8 0 0 0-14-1M5 4v4h4M5 15a8 8 0 0 0 14 1M19 20v-4h-4"/>',
 ticket:'<path d="M12 2 22 12 12 22 2 12zM12 8l4 4-4 4-4-4z"/>',pr:'<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 7.5v9M18 16.5V9a4 4 0 0 0-4-4h-3M13.500 2.500 11 5l2.500 2.500"/>',
+robot:'<rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V4M9 13v1.500M15 13v1.500M2 12v3M22 12v3"/><circle cx="12" cy="3" r="1"/>',
 grind:'<path d="M12 2 4 5v6c0 5 3.500 9 8 11 4.500-2 8-6 8-11V5zM8.500 12l2.500 2.500 4.500-5"/>'};
 const ikon=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=`<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IK[n]}</g>`;return s};
 // Varje roll sköter en eller flera stationer. Läget räknas alltid ut från ändringens verkliga station.
@@ -137,8 +146,8 @@ const ROLLER=[
 {id:'plan',namn:'Planerare',ikon:'hjarna',fran:0,till:1,rad:a=>[a.titel,...lista(a.krav),a.gren]},
 {id:'kod',namn:'Kodare',ikon:'kod',fran:2,till:2,rad:a=>[...lista(a.kod),a.commit&&'commit '+a.commit]},
 {id:'test',namn:'Testare',ikon:'kolv',fran:3,till:3,rad:a=>[...lista(a.test),a.tester&&`${a.tester.ok} av ${a.tester.totalt} tester gröna`]},
-{id:'dok',namn:'Dokumentation',ikon:'dok',fran:4,till:4,rad:a=>[...lista(a.krav).map(k=>`docs/krav/${k}.md`),'docs/sparbarhet.md']},
-{id:'gransk',namn:'Granskare',ikon:'lupp',fran:5,till:6,rad:a=>[a.pr&&'pull request '+a.pr,a.kontroll&&'kontroll: '+a.kontroll]}];
+{id:'gransk',namn:'Granskare',ikon:'lupp',fran:5,till:6,rad:a=>[a.pr&&'pull request '+a.pr,a.kontroll&&'kontroll: '+a.kontroll]},
+{id:'dok',namn:'Dokumentation',ikon:'dok',fran:4,till:4,rad:a=>[...lista(a.krav).map(k=>`docs/krav/${k}.md`),'docs/sparbarhet.md']}];
 const FASER=[['Planera','start',0,1],['Koda','kod',2,2],['Testa','bock',3,4],['Leverera','varv',5,7]];
 const NS='http://www.w3.org/2000/svg';
 const sv=(tagg,attr,text)=>{const e=document.createElementNS(NS,tagg);for(const k in attr)e.setAttribute(k,attr[k]);if(text!=null)e.textContent=text;return e};
@@ -156,6 +165,7 @@ function klocka(iso){const d=new Date(iso);if(isNaN(d))return'';const idag=new D
   return (idag?'':d.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})+' ')+d.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})}
 
 {const d=el('div');d.append(...STEG.map(([,n])=>el('span',n)));$('stationer').append(el('span'),d,el('span'))}
+$('motto').prepend(ikon('robot'));
 $('faser').append(...FASER.map(([n,i])=>{const li=el('li',null,'r');li.append(ikon(i),el('span',n));return li}));
 
 const valj=nr=>{vald=vald===nr?null:nr;rita()};
@@ -164,20 +174,21 @@ const pagar=a=>!!nu?.arbetar&&nu.ticket===a?.ticket;
 function rollLage(a,r){const p=plats(a?.steg);if(!a||p<r.fran)return'vantar';if(p>r.till)return'klar';return pagar(a)||(r.id==='gransk'&&a.kontroll==='köar')?'arbetar':p===0?'vantar':r.id==='gransk'&&a.kontroll!=='grön'?'vantar':'klar'}
 function grindLage(a){
   const p=plats(a?.steg),t=a?.tester,krav=[['Tester gröna',!!t&&t.totalt>0&&t.ok===t.totalt],['Krav har kod och test',!!a&&lista(a.krav).length>0&&lista(a.kod).length>0&&lista(a.test).length>0],['Ticket har egen commit',p>=4&&!!a.commit],['Dokumentation i samma commit',p>=4&&!!a.commit],['Kontroll på GitHub grön',p>=6&&(a.kontroll==='grön'||p===7)]];
-  return{krav,oppen:krav.every(k=>k[1]),rod:a?.kontroll==='röd'}}
+  return{krav,klara:krav.filter(k=>k[1]).length,oppen:krav.every(k=>k[1]),rod:a?.kontroll==='röd'}}
 
 function ritaScen(){
   const a=iFokus(),p=plats(a?.steg);
   [...$('faser').children].forEach((li,i)=>{const f=FASER[i],nuv=!!nu?.arbetar&&p>=f[2]&&p<=f[3];li.classList.toggle('nu',nuv);nuv?li.setAttribute('aria-current','step'):li.removeAttribute('aria-current')});
   const marke=(i,text)=>{const d=el('div',null,'marke');d.append(ikon(i),el('span',text));return d};
   const par=rader=>{const d=el('dl');for(const[k,v]of rader){const r=el('div');r.append(el('dt',k),el('dd',v));d.append(r)}return d};
+  const inre=(...d)=>{const e=el('div',null,'inre');e.append(...d);return e};
   const knapp=(text,vag)=>{const k=lank(text,vag);k.className='knapp';return k};
-  if(a)$('ticket').replaceChildren(marke('ticket','GitHub Issue'),el('div','Ticket #'+a.ticket,'r'),el('h3',a.titel||''),par([['Krav',lista(a.krav).join(', ')||'–'],['Station',stegnamn(a.steg)]]),knapp('Öppna ticketen','/issues/'+a.ticket));
+  if(a)$('ticket').replaceChildren(marke('ticket','GitHub Issue'),inre(el('div','Ticket #'+a.ticket,'r'),el('h3',a.titel||''),par([['Krav',lista(a.krav).join(', ')||'–'],['Station',stegnamn(a.steg)]])),knapp('Öppna ticketen','/issues/'+a.ticket));
   else $('ticket').replaceChildren(marke('ticket','GitHub Issue'),el('h3','Ingen ticket än'),el('p','Den första dyker upp här när fabriken börjar.'));
 
   $('roller').replaceChildren(...ROLLER.map((r,i)=>{
     const lage=rollLage(a,r),d=el('div',null,'roll '+lage),ik=el('div',null,'ikon'),namn=el('div'),kod=el('div',null,'kod'),pr=el('div',null,'prickar');
-    d.dataset.roll=r.id;ik.append(ikon(r.ikon));namn.append(el('div','Roll '+(i+1),'r'),el('div',r.namn,'r'));
+    d.dataset.roll=r.id;ik.append(ikon(r.ikon));namn.append(el('div','Roll 0'+(i+1),'r'),el('div',r.namn,'r'));
     const rader=lage==='vantar'?['väntar på sin tur']:r.rad(a||{}).filter(Boolean);kod.append(...(rader.length?rader:['arbetar …']).slice(0,3).map(x=>el('span',x)));
     const tanda={vantar:0,arbetar:2,klar:4}[lage];pr.setAttribute('role','img');pr.setAttribute('aria-label',{vantar:'Väntar',arbetar:'Arbetar',klar:'Klar'}[lage]);
     ['start','kod','bock','varv'].forEach((n,k)=>{const c=el('i',null,k<tanda?(lage==='arbetar'&&k===1?'pa gar':'pa'):'');c.append(ikon(n));pr.append(c)});
@@ -188,23 +199,34 @@ function ritaScen(){
   $('grind').replaceChildren(el('h3','Kvalitetsgrind'),el('div','Automatisk','r'),ikon('grind'),ul,el('div',g.oppen?'Släpps igenom':g.rod?'Stoppad':'Stängd','dom r'));
 
   const rad=(text,ok)=>el('li',text,ok===true?'ok':ok===false?'nej':''),ro=el('ul',null,'rader'),t=a?.tester,inne=a?.steg==='main';
-  ro.append(rad(t?`Tester ${t.ok} av ${t.totalt}`:'Tester',t?t.ok===t.totalt:null),rad('Kontroll '+(inne?'grön':a?.kontroll||'inte startad'),inne||a?.kontroll==='grön'?true:a?.kontroll==='röd'?false:null),rad(inne?'Inne i main':'Inte i main än',inne||null));
-  $('pr').replaceChildren(marke('pr','GitHub'),el('div','Pull request'+(a?.pr?' #'+a.pr:''),'r'),el('h3',a?.pr?a.titel||'':'Inte öppnad än'),...(a?.gren?[el('code',a.gren+' → main')]:[]),ro,...(a?.pr?[knapp('Öppna på GitHub','/pull/'+a.pr)]:[]));
-  ritaLedning()}
+  ro.append(rad(`Grinden ${g.klara} av ${g.krav.length}`,g.oppen||null),rad(t?`Tester ${t.ok} av ${t.totalt}`:'Tester',t?t.ok===t.totalt:null),rad('Kontroll '+(inne?'grön':a?.kontroll||'inte startad'),inne||a?.kontroll==='grön'?true:a?.kontroll==='röd'?false:null),rad(inne?'Inne i main':'Inte i main än',inne||null));
+  const bot=el('div',null,'bot');bot.append(ikon('robot'),el('span','AI-fabriken'),el('span','bot'));
+  $('pr').replaceChildren(marke('pr','GitHub'),inre(el('div','Pull request'+(a?.pr?' #'+a.pr:''),'r'),el('h3',a?.pr?a.titel||'':'Inte öppnad än'),...(a?.gren?[el('code',a.gren+' → main')]:[]),ro,bot),...(a?.pr?[knapp('Öppna på GitHub','/pull/'+a.pr)]:[]));
+  skala()}
 
 // Drar de lysande ledningarna mellan korten efter var de faktiskt står på skärmen.
 function ritaLedning(){
-  const s=$('ledning'),o=s.getBoundingClientRect(),a=iFokus(),ruta=id=>{const r=$(id).getBoundingClientRect();return{v:r.left-o.left,h:r.right-o.left,t:r.top-o.top,b:r.bottom-o.top,x:(r.left+r.right)/2-o.left,y:(r.top+r.bottom)/2-o.top}};
-  if(!o.width)return;const T=ruta('ticket'),M=ruta('maskin'),G=ruta('grind'),P=ruta('pr'),bred=G.v>M.h-4,ut=[];
-  const dra=(d,farg,klass)=>{const g=sv('g',{class:klass,stroke:farg});for(const k of['gl','ka','st'])g.append(sv('path',{d,class:k}));
+  const s=$('ledning'),o=$('scen').getBoundingClientRect(),k=o.width/$('scen').offsetWidth,a=iFokus();if(!o.width)return;
+  const matt=e=>{const r=e.getBoundingClientRect();return{v:(r.left-o.left)/k,h:(r.right-o.left)/k,y:((r.top+r.bottom)/2-o.top)/k}},T=matt($('ticket')),G=matt($('grind')),P=matt($('pr')),M=matt($('maskin')),ut=[];
+  const dra=(d,farg,klass)=>{const g=sv('g',{class:klass,stroke:farg});for(const c of['gl','ka','st'])g.append(sv('path',{d,class:c}));
     if(klass==='arb'&&!stilla.matches)for(let i=0;i<3;i++){const c=sv('circle',{r:4,fill:'#fff',stroke:'none'});c.append(sv('animateMotion',{dur:'1.8s',begin:`${-i*.6}s`,repeatCount:'indefinite',path:d}));g.append(c)}ut.push(g)};
   [...$('roller').children].forEach((rad,i)=>{
-    const lage=rollLage(a,ROLLER[i]),k={vantar:'slack',arbetar:'arb',klar:'pa'}[lage],ik=rad.querySelector('.ikon').getBoundingClientRect(),sista=rad.querySelector('.prickar i:last-child').getBoundingClientRect();
-    const x1=ik.left-o.left,y=ik.top+ik.height/2-o.top,x2=sista.right-o.left,y2=sista.top+sista.height/2-o.top;
-    if(bred){dra(`M${T.h} ${T.y}C${M.v} ${T.y} ${M.v-6} ${y} ${x1} ${y}`,'#4d9bff',k);dra(`M${x2} ${y2}C${M.h+6} ${y2} ${M.h-4} ${G.y} ${G.v-8} ${G.y}`,'#5fefe3',lage==='klar'?'pa':'slack')}
-    else{const bv=M.v+9,bh=M.h-7;dra(`M${T.x} ${T.b}C${T.x} ${T.b+34} ${bv} ${T.b+8} ${bv} ${M.t+44}V${y-10}Q${bv} ${y} ${x1} ${y}`,'#4d9bff',k);dra(`M${x2} ${y2}Q${bh} ${y2} ${bh} ${y2+10}V${M.b-44}C${bh} ${G.t-8} ${G.x} ${M.b+4} ${G.x} ${G.t-8}`,'#5fefe3',lage==='klar'?'pa':'slack')}});
-  const oppen=grindLage(a).oppen;dra(bred?`M${G.h+8} ${G.y}H${P.v}`:`M${G.x} ${G.b+8}V${P.t}`,'#4d9bff',oppen?'arb':a?.pr?'pa':'slack');
-  s.setAttribute('viewBox',`0 0 ${o.width} ${o.height}`);s.replaceChildren(...ut)}
+    const lage=rollLage(a,ROLLER[i]),I=matt(rad.querySelector('.ikon')),S=matt(rad.querySelector('.prickar i:last-child')),x=M.v-6;
+    dra(`M${T.h} ${T.y}H${T.h+16}C${x} ${T.y} ${T.h+22} ${I.y} ${I.v} ${I.y}`,'#4d9bff',{vantar:'slack',arbetar:'arb',klar:'pa'}[lage]);
+    dra(`M${S.h} ${S.y}C${M.h+22} ${S.y} ${M.h-10} ${G.y} ${G.v+2} ${G.y}`,'#5fefe3',lage==='klar'?'pa':'slack')});
+  dra(`M${G.h-2} ${G.y}H${P.v}`,'#4d9bff',grindLage(a).oppen?'arb':a?.pr?'pa':'slack');
+  s.setAttribute('viewBox',`0 0 ${$('scen').offsetWidth} ${$('scen').offsetHeight}`);s.replaceChildren(...ut)}
+
+// Bilden har alltid samma liggande form. På små skärmar förminskas den, och kan zoomas in.
+const BILD=1500,NARA=.9;let stor=false;
+function skala(){
+  const duk=$('duk'),scen=$('scen'),bredd=duk.clientWidth;if(!bredd)return;
+  const hel=Math.min(1.15,bredd/BILD),liten=hel<.8;if(!liten)stor=false;
+  const k=stor?NARA:hel;scen.style.transform=`scale(${k})`;scen.style.marginInlineStart=Math.max(0,(bredd-BILD*k)/2)+'px';duk.style.height=scen.offsetHeight*k+'px';
+  duk.classList.toggle('liten',liten);duk.classList.toggle('stor',stor);$('zoom').hidden=!liten;$('zoom').textContent=stor?'Visa hela bilden':'Zooma in';$('zoom').setAttribute('aria-pressed',stor);ritaLedning()}
+function zooma(andel){stor=!stor;skala();if(stor)$('duk').scrollLeft=BILD*NARA*andel-$('duk').clientWidth/2}
+$('zoom').onclick=()=>zooma(.42);
+$('duk').onclick=e=>{if(e.detail&&!stor&&$('duk').classList.contains('liten')){e.preventDefault();const r=$('duk').getBoundingClientRect();zooma((e.clientX-r.left)/r.width)}};
 
 function ritaMatare(){
   const a=iFokus(),egna=[...logg].reverse().filter(l=>l.ticket===a?.ticket),alla=[...logg].reverse(),ruta=(namn,varde)=>{const d=el('div');d.append(el('span',namn),varde instanceof Element?varde:el('b',varde));return d};
@@ -294,7 +316,7 @@ function rita(){
   ritaNu();omNytt('scen',[andringar,puls,vald],ritaScen);omNytt('matare',[andringar,puls,vald,logg,nu],ritaMatare);omNytt('banor',[lada,puls,vald],ritaBanor);
   omNytt('trad',[lada,puls,$('trad').clientWidth],ritaTrad);omNytt('spar',[andringar,vald],ritaSpar);omNytt('logg',[logg,vald],ritaLogg)}
 $('spela').onclick=spela;
-const bredd=new ResizeObserver(()=>{omNytt('trad',['bredd',$('trad').clientWidth],ritaTrad);ritaLedning()});bredd.observe($('trad'));bredd.observe($('scen'));document.fonts?.ready.then(ritaLedning);
+const bredd=new ResizeObserver(()=>{omNytt('trad',['bredd',$('trad').clientWidth],ritaTrad);skala()});bredd.observe($('trad'));bredd.observe($('duk'));document.fonts?.ready.then(skala);
 $('alla').onclick=()=>{vald=null;rita()};
 rita();setInterval(tid,3e4);
 
