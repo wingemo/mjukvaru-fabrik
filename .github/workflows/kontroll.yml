@@ -17,7 +17,7 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.63.0
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
-      - run: node --test tests/*.test.cjs
+      - run: node --test tests/*.test.*js
         env:
           PW_KANAL: chrome
       - run: python3 scripts/sparbarhet.py kontrollera

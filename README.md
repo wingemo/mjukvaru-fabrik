@@ -17,6 +17,6 @@ Hitta commiten för en ticket: `git log --grep '^Ticket: #12$'`
 ```sh
 git config core.hooksPath .githooks
 python3 -m unittest discover -s tests
-node --test tests/*.test.cjs   # kräver Playwright
+node --test tests/*.test.*js   # kräver Playwright
 python3 scripts/sparbarhet.py kontrollera
 ```
