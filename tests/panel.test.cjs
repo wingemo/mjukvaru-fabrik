@@ -48,7 +48,8 @@ async function oppna(data, bredd = 1280) {
   await sida.goto(SIDA);
 }
 const allt = { "fabrik/nu": NU, andringar: ANDRINGAR, logg: LOGG };
-const text = (v) => sida.locator(v).innerText();
+// Läser innehållet, inte hur det ritas. Stilen gör en del rubriker till versaler.
+const text = (v) => sida.locator(v).textContent();
 
 const roller = () => sida.locator(".roll").evaluateAll((l) =>
   Object.fromEntries(l.map((r) => [r.dataset.roll, r.className.replace("roll ", "")])));
@@ -86,7 +87,7 @@ test("en ticket i kön har inte startat någon roll", async () => {
 
 test("mätarna visar bara det som mäts", async () => {
   await oppna(allt);
-  assert.deepEqual(await sida.locator("#matare span").allInnerTexts(), ["Loggar", "Spår", "Tester", "I main", "Tid"]);
+  assert.deepEqual(await sida.locator("#matare span").allTextContents(), ["Loggar", "Spår", "Tester", "I main", "Tid"]);
 });
 
 test("visar vad som görs, varför och vilken regel som gäller", async () => {
@@ -181,6 +182,51 @@ test("klick på en pipeline visar bara den ändringen", async () => {
 test("förklarar när data saknas", async () => {
   await oppna(null);
   assert.equal(await text("#rubrik"), "Panelen når inte fabriken");
+});
+
+test("bilden behåller sin liggande form på mobil och kan zoomas in", async () => {
+  await oppna(allt, 390);
+  const ruta = (id) => sida.locator(id).boundingBox();
+  const [t, m, g, p] = [await ruta("#ticket"), await ruta("#maskin"), await ruta("#grind"), await ruta("#pr")];
+  assert.ok(t.x < m.x && m.x < g.x && g.x < p.x && p.x + p.width <= 392, "ligger bredvid varandra inom skärmen");
+  await sida.click("#zoom");
+  assert.ok((await ruta("#maskin")).width > m.width * 2);
+  assert.equal(await text("#zoom"), "Visa hela bilden");
+  assert.ok((await sida.evaluate(() => document.documentElement.scrollWidth)) <= 390);
+});
+
+test("ledningarna sitter rätt även när bilden är förminskad", async () => {
+  for (const bredd of [390, 1400]) {
+    await oppna(allt, bredd);
+    const fel = await sida.evaluate(() => {
+      const vag = document.querySelector("#ledning .arb .ka"), slut = vag.getPointAtLength(vag.getTotalLength());
+      const p = slut.matrixTransform(vag.getScreenCTM()), r = document.querySelector(".arbetar .ikon").getBoundingClientRect();
+      return Math.hypot(p.x - r.left, p.y - (r.top + r.height / 2));
+    });
+    assert.ok(fel < 4, `${bredd}: ${fel}`);
+  }
+});
+
+test("kodrutorna syns och grinden fyller sin ram i alla bredder", async () => {
+  for (const bredd of [390, 720, 1360, 1900]) {
+    await oppna(allt, bredd);
+    const m = await sida.evaluate(() => {
+      const g = document.querySelector("#grind"), d = document.querySelector(".dom");
+      return { kod: Math.min(...[...document.querySelectorAll(".kod")].map((k) => k.offsetWidth)),
+        luft: g.offsetHeight - d.offsetTop - d.offsetHeight };
+    });
+    assert.ok(m.kod > 220, `${bredd}: kodrutan är ${m.kod}`);
+    assert.ok(m.luft < 30, `${bredd}: ${m.luft} tomt under domen`);
+  }
+});
+
+test("tangentbordet kan öppna ticketen även i den lilla bilden", async () => {
+  await oppna(allt, 390);
+  await sida.evaluate(() => addEventListener("click", (e) => { window.stoppad = e.defaultPrevented; e.preventDefault(); }));
+  await sida.locator("#ticket a").focus();
+  await sida.keyboard.press("Enter");
+  assert.equal(await sida.evaluate(() => window.stoppad), false);
+  assert.equal(await text("#zoom"), "Zooma in");
 });
 
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
