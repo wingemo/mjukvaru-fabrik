@@ -2,7 +2,7 @@
 id: KRAV-005
 titel: Ägaren kan följa fabrikens arbete live
 status: aktivt
-tickets: #6, #7
+tickets: #6, #7, #8
 ---
 
 ## Krav
@@ -13,8 +13,11 @@ och test hänger ihop.
 
 ## Så vet vi att det fungerar
 
-- Varje ändring står på rätt station.
-- Panelen uppdateras utan omladdning, och en låda glider till nästa station när
+- En ticket flödar genom fem roller till en kvalitetsgrind och en pull request.
+  Rollernas läge räknas ut från ändringens verkliga station.
+- Kvalitetsgrinden är automatisk och släpper bara igenom det som är grönt.
+- Mätarna visar bara sådant som verkligen mäts.
+- Panelen uppdateras utan omladdning, och flödet flyttar till nästa roll när
   ändringen byter steg.
 - Varje ändring har en pipeline där klara steg fylls, och grenarna ritas som ett
   träd.
