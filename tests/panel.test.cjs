@@ -90,8 +90,51 @@ test("text från data körs aldrig som kod", async () => {
 test("uppdateras utan omladdning", async () => {
   await oppna(allt);
   await sida.evaluate((a) => window.andra("andringar", a), ANDRINGAR.map((a) => ({ ...a, steg: "main" })));
-  assert.equal(await sida.locator("[data-steg=main] .lada").count(), 3);
+  assert.match(await text("[data-steg=main] .hylla"), /\+2\s*#6/);
+  assert.equal(await sida.getByText("Klar i main").count(), 3);
   assert.equal(await sida.locator("[data-steg=kod] .lada").count(), 0);
+});
+
+test("lådan glider till nästa station och pipelinen fylls", async () => {
+  await oppna(allt);
+  await sida.waitForFunction(() => document.getAnimations().every((a) => a.effect.getTiming().iterations === Infinity || a.playState === "finished"));
+  const fore = (await sida.locator(".lada[data-ticket='6']").boundingBox()).x;
+  const full = () => sida.locator(".bana[data-ticket='6'] i.full").count();
+  assert.equal(await full(), 2);
+  await sida.evaluate((a) => window.andra("andringar", a), ANDRINGAR.map((a) => (a.ticket === 6 ? { ...a, steg: "commit" } : a)));
+  const strax = (await sida.locator(".lada[data-ticket='6']").boundingBox()).x;
+  await sida.waitForTimeout(1700);
+  const efter = (await sida.locator(".lada[data-ticket='6']").boundingBox()).x;
+  assert.ok(strax < efter - 50 && efter > fore + 100, `${fore} ${strax} ${efter}`);
+  assert.equal(await full(), 4);
+});
+
+test("grenarna ritas som ett träd", async () => {
+  await oppna(allt);
+  const trad = await sida.locator("#trad").evaluate((s) => s.textContent);
+  assert.match(trad, /main.*#1 1c01949.*Pull request 2, köar.*#6/);
+  assert.doesNotMatch(trad, /#4/);
+});
+
+test("reprisen spelar upp loggen och går tillbaka till nuläget", async () => {
+  await oppna(allt);
+  await sida.clock.install();
+  await sida.click("#spela");
+  assert.match(await text("#farsk"), /^Repris/);
+  assert.equal(await text("#rubrik"), "Öppnade pull request");
+  assert.equal(await sida.locator(".lada").count(), 1);
+  await sida.clock.runFor(2300);
+  assert.equal(await text("#rubrik"), "Skrev sidan");
+  await sida.clock.runFor(2300);
+  assert.equal(await text("#rubrik"), "Bygger panelen");
+  assert.equal(await sida.locator(".lada").count(), 3);
+  assert.deepEqual(sidfel, []);
+});
+
+test("inget rör sig för den som har stängt av rörelser", async () => {
+  await sida.emulateMedia({ reducedMotion: "reduce" });
+  await oppna(allt);
+  assert.equal(await sida.evaluate(() => document.getAnimations().length), 0);
 });
 
 test("klick på en låda visar bara den ändringen", async () => {
