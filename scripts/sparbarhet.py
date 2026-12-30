@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Kontrollerar spårbarheten krav <-> ticket <-> commit <-> kod <-> test.
 
-@krav KRAV-001
+@krav KRAV-001, KRAV-002
 
 Kommandon:
   matris             skriv om docs/sparbarhet.md
-  kontrollera        kontrollera krav, kod, test och att matrisen är aktuell
+  kontrollera        kontrollera krav, kod, test, matris, instruktion och beslut
   meddelande FIL     kontrollera ett commit-meddelande (används av git-hooken)
   historik           kontrollera alla commits (--github: även att ticketen finns)
 """
@@ -24,6 +24,8 @@ KRAV_ID = r"KRAV-\d{3,}"
 LISTA = rf"{KRAV_ID}(?:[ \t]*,[ \t]*{KRAV_ID})*"
 TAGG = re.compile(rf"@krav[ \t]+({LISTA})")
 TICKETRAD = re.compile(r"^Ticket: #(\d+)[ \t]*$", re.M)
+BESLUTSRAD = re.compile(
+    r"\| B-(\d{3}) \| \d{4}-\d\d-\d\d \| [^|]*\w[^|]* \| [^|]*\w[^|]* \| #\d+ \|")
 KRAVRAD = re.compile(rf"^Krav: ({LISTA})[ \t]*$", re.M)
 
 
@@ -95,8 +97,31 @@ def bygg_matris(krav, kod, test):
     return "\n".join(rader) + "\n"
 
 
+def kontrollera_styrning(rot):
+    """Instruktionen och beslutsloggen ska finnas, läsas in och vara hela."""
+    fel = []
+    regler = rot / "CLAUDE.md"
+    inlasta = regler.read_text("utf-8").splitlines() if regler.exists() else []
+    for namn in ("docs/INSTRUKTION.md", "docs/BESLUT.md"):
+        if not (rot / namn).exists():
+            fel.append(f"{namn} saknas")
+        elif f"@{namn}" not in inlasta:
+            fel.append(f"CLAUDE.md läser inte in {namn}")
+    logg = rot / "docs/BESLUT.md"
+    rader = logg.read_text("utf-8").splitlines() if logg.exists() else []
+    beslut = [r for r in rader if r.startswith("|")][2:]
+    for nr, rad in enumerate(beslut, 1):
+        traff = BESLUTSRAD.fullmatch(rad)
+        if not traff:
+            fel.append(f"docs/BESLUT.md: beslut {nr} är inte helt ifyllt")
+        elif int(traff[1]) != nr:
+            fel.append(f"docs/BESLUT.md: B-{traff[1]} borde vara B-{nr:03}")
+    return fel
+
+
 def kontrollera(rot):
     krav, fel = las_krav(rot)
+    fel += kontrollera_styrning(rot)
     kod, test = las_taggar(rot, KODMAPPAR), las_taggar(rot, TESTMAPPAR)
     for fil, ids in {**kod, **test}.items():
         if not ids:

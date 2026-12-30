@@ -1,6 +1,6 @@
 ---
 name: Idé
-about: Förslag som väntar på godkännande
+about: Förslag på något nytt
 labels: idé
 ---
 **Idé:**
@@ -8,5 +8,3 @@ labels: idé
 **Vem har nytta av den, och hur?**
 
 **Ungefärlig storlek:** liten / medel / stor
-
-Byggs först när ägaren har satt etiketten `godkänd`.

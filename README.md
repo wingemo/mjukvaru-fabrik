@@ -1,8 +1,11 @@
 # mjukvaru-fabrik
 
-Ett system som byggs vidare varje dag i en loop: bygga, testa, skriva tickets,
-spåna idéer.
+**Garantikoll** är en webbapp där man sparar sina köp och ser när öppet köp,
+garanti och reklamationsrätt går ut. Den byggs vidare varje dag av en fabrik som
+bygger, testar, skriver tickets och spånar idéer.
 
+- [Instruktion](docs/INSTRUKTION.md): uppdraget och den dagliga loopen
+- [Beslutslogg](docs/BESLUT.md)
 - [Krav](docs/krav/)
 - [Spårbarhetsmatris](docs/sparbarhet.md): krav, ticket, kod och test på en rad
 - [Arbetsregler](CLAUDE.md)
