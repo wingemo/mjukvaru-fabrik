@@ -10,3 +10,5 @@ Nyaste beslutet står sist. Ändra inte gamla rader. Skriv en ny rad om ett besl
 | B-003 | 2026-12-30 | Systemet är Garantikoll | Ägaren gav fritt val. Vardagsnytta, inga känsliga uppgifter på servrar och lätt att bygga ut i små steg | #3 |
 | B-004 | 2026-12-30 | Vanlig HTML, CSS och JavaScript utan byggsteg och paket | Inget att uppdatera eller installera, och lätt att testa varje dag | #3 |
 | B-005 | 2026-12-30 | Köpen sparas bara i webbläsaren | Kräver ingen server eller inloggning och skyddar användarens uppgifter | #3 |
+| B-006 | 2026-12-30 | Kontrollpanelen är en artifact som även kan installeras som skrivbordsapp | Uppdateras direkt medan fabriken arbetar, utan egen server, och samma sida fungerar på mobil och dator | #6 |
+| B-007 | 2026-12-30 | Playwright används bara i testerna, aldrig i det användaren får | Gränssnitt måste provas i en riktig webbläsare | #6 |
