@@ -66,8 +66,9 @@ klar. Skriv bara det som faktiskt har hänt.
   `varfor`, `harnast`, `tester {ok, totalt}`, `uppdaterad`. Sätt `arbetar` till
   `false` när körningen är slut.
 - `andringar/t<ticket>`: `ticket`, `titel`, `krav`, `steg`, `gren`, `commit`,
-  `pushad`, `pr`, `kontroll` (köar, grön, röd), `kod`, `test`, `tester`.
-- `logg/<ååååmmdd-hhmm>`: `tid`, `ticket`, `steg`, `vad`, `varfor`.
+  `bas` (ticketen vars gren den bygger på), `pushad`, `pr`, `kontroll` (köar, grön, röd), `kod`, `test`, `tester`.
+- `logg/<ååååmmdd-hhmm>`: `tid`, `ticket`, `steg`, `vad`, `varfor`. Skriv en rad per
+  stationsbyte, för reprisen bygger på loggen.
 
 `steg` är ticket, gren, kod, test, commit, pr, kontroll eller main. `regel` är
 agare, pr, bugg, nytta, spar eller gron. Tider skrivs i UTC. När filen ändras ska
