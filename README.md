@@ -12,7 +12,13 @@ bygger, testar, skriver tickets och spånar idéer.
 
 Hitta commiten för en ticket: `git log --grep '^Ticket: #12$'`
 
-## Kom igång
+## Starta appen
+
+```sh
+python3 -m http.server -d src 8000   # öppna http://localhost:8000
+```
+
+## Utveckla
 
 ```sh
 git config core.hooksPath .githooks

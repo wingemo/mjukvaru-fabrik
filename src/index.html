@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sv">
+<!-- @krav KRAV-004 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<meta name="description" content="Spara dina köp och se när öppet köp, garanti och reklamationsrätt går ut.">
+<title>Garantikoll</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Garantikoll</h1>
+  <p>Se när öppet köp, garanti och reklamationsrätt går ut, så att du hinner i tid.</p>
+</header>
+<main>
+  <form id="formular" novalidate>
+    <h2>Lägg till ett köp</h2>
+    <fieldset>
+      <label for="vara">Vad har du köpt?</label>
+      <input id="vara" name="vara" autocomplete="off" aria-describedby="vara-fel" required>
+      <p class="fel" id="vara-fel"></p>
+      <label for="butik">Butik <span>(valfritt)</span></label>
+      <input id="butik" name="butik" autocomplete="off" aria-describedby="butik-fel">
+      <p class="fel" id="butik-fel"></p>
+      <label for="datum">Köpdatum</label>
+      <input id="datum" name="datum" type="date" aria-describedby="datum-fel" required>
+      <p class="fel" id="datum-fel"></p>
+      <div class="par">
+        <div>
+          <label for="oppet">Öppet köp, dagar</label>
+          <input id="oppet" name="oppetKopDagar" inputmode="numeric" autocomplete="off" aria-describedby="oppet-fel">
+          <p class="fel" id="oppet-fel"></p>
+        </div>
+        <div>
+          <label for="garanti">Garanti, månader</label>
+          <input id="garanti" name="garantiManader" inputmode="numeric" autocomplete="off" aria-describedby="garanti-fel">
+          <p class="fel" id="garanti-fel"></p>
+        </div>
+      </div>
+      <button>Spara köpet</button>
+    </fieldset>
+    <p class="liten">Köpen sparas bara i den här webbläsaren. Rensar du webbläsarens data försvinner de.</p>
+  </form>
+  <section aria-labelledby="rubrik">
+    <h2 id="rubrik">Dina köp</h2>
+    <div class="besked"><p id="besked" role="status"></p><button id="angra" type="button" hidden>Ångra</button></div>
+    <p id="tomt" hidden>Inga köp än. Lägg till det senaste du köpte, så räknas alla tider ut.</p>
+    <ul id="lista"></ul>
+    <p class="liten">Reklamationsrätten är tre år när du som privatperson köper av ett företag. Den gäller fel som fanns från början, och du behöver säga till butiken snart efter att du har upptäckt felet. Tiderna är en hjälp, inte juridisk rådgivning.</p>
+  </section>
+</main>
+</body>
+</html>
