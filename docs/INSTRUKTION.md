@@ -58,6 +58,24 @@ Ramar:
 3. Är fler än tio idéer öppna: skapa inga nya. Stäng de svagaste med en
    motivering.
 
+## Kontrollpanelen
+
+Ägaren följer arbetet i en levande panel. Den finns i `panel/index.html` och visas
+som en artifact med id `7bfada3a-f247-4e49-a559-0b1fc4342b71`. Uppdatera dess
+databas med `db_write` varje gång en ändring byter station, och när körningen är
+klar. Skriv bara det som faktiskt har hänt.
+
+- `fabrik/nu`: `rubrik`, `arbetar`, `ticket`, `steg`, `regel`, `lage`, `vad`,
+  `varfor`, `harnast`, `tester {ok, totalt}`, `uppdaterad`. Sätt `arbetar` till
+  `false` när körningen är slut.
+- `andringar/t<ticket>`: `ticket`, `titel`, `krav`, `steg`, `gren`, `commit`,
+  `pushad`, `pr`, `kontroll` (köar, grön, röd), `kod`, `test`, `tester`.
+- `logg/<ååååmmdd-hhmm>`: `tid`, `ticket`, `steg`, `vad`, `varfor`.
+
+`steg` är ticket, gren, kod, test, commit, pr, kontroll eller main. `regel` är
+agare, pr, bugg, nytta, spar eller gron. Tider skrivs i UTC. När filen ändras ska
+även artifacten uppdateras. Går panelen inte att nå fortsätter arbetet ändå.
+
 ## Gränser
 
 - Slå aldrig ihop något när en kontroll är röd. Ta aldrig bort eller försvaga ett

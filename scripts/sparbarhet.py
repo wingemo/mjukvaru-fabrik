@@ -14,9 +14,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-KODMAPPAR = ("src", "scripts")
+KODMAPPAR = ("src", "scripts", "panel")
 TESTMAPPAR = ("tests",)
-KODFILER = {".py", ".js", ".jsx", ".ts", ".tsx", ".css", ".html", ".sql", ".sh"}
+KODFILER = {".py", ".js", ".cjs", ".jsx", ".ts", ".tsx", ".css", ".html", ".sql", ".sh"}
 HOPPA_OVER = {"node_modules", "__pycache__", "dist", "build"}
 STATUSAR = {"aktivt", "borttaget"}
 

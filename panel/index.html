@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="sv">
+<!-- @krav KRAV-005 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mjukvaru-fabriken</title>
+<meta name="claude:search" content="Levande kontrollpanel för en mjukvarufabrik. Ett gult löpande band visar varje ändring som en låda på väg från ticket via gren, kod, test, commit, pull request och kontroll till main. Man ser vad som görs just nu och varför, testresultat, spårbarhet och en logg. Kallas även dashboard, pipeline eller byggstatus.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181b);--ink:light-dark(#17191c,#f1f2f3);--dim:light-dark(#565c64,#aab0b8);--line:light-dark(#d9dce0,#363a40);--soft:light-dark(#f2f3f5,#202327);--hall:light-dark(#ffcb1f,#eab308);--svart:#17191c;--lada:#1b3fd1;--larm:light-dark(#c4200c,#ff8a75);--bra:light-dark(#0b6b3a,#6fd79c);--lank:light-dark(#1b3fd1,#9db2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.namn,.stor{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0}
+h2{font-size:28px;margin-bottom:16px}
+p{margin:0}a{color:var(--lank)}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+.hall{background:var(--hall);color:var(--svart)}
+.topp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;font-weight:600}
+.topp button{background:var(--svart);color:#fff;border:0;border-radius:4px;padding:0 16px;min-height:44px;font:600 16px Barlow,sans-serif;cursor:pointer}
+#rubrik{font-size:clamp(32px,5vw,52px);max-width:24ch;margin:18px 0 8px;overflow-wrap:break-word}
+#lage{max-width:64ch;font-size:17px}
+.linje{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
+.linje li{display:flex;flex-direction:column;align-items:center}
+.lampa{width:14px;height:14px;border-radius:50%;background:#8a6d00;border:2px solid var(--svart);margin-bottom:-2px}
+.aktiv .lampa{background:#ff3b1f;box-shadow:0 0 0 5px #ff3b1f55}
+.namn{background:var(--svart);color:#fff;width:calc(100% - 6px);text-align:center;font-size:15px;padding:9px 2px;border-radius:6px 6px 0 0}
+.aktiv .namn{background:#fff;color:var(--svart);box-shadow:inset 0 0 0 2px var(--svart)}
+.hylla{flex:1;width:calc(100% - 6px);min-height:148px;background:#17191c1f;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;padding-top:10px}
+.lada{border:0;border-radius:3px;background:linear-gradient(90deg,#0000 44%,#ffffff38 44% 56%,#0000 56%),var(--lada);color:#fff;font:700 17px "Barlow Semi Condensed",sans-serif;width:min(100% - 10px,72px);min-height:44px;cursor:pointer}
+.lada.nu{background-color:#c4200c;animation:gunga 1.6s ease-in-out infinite}
+.lada[aria-pressed=true]{outline:3px solid var(--svart);outline-offset:1px}
+.fler{font-weight:600;font-size:14px}
+.rem{height:22px;border-radius:11px;border:3px solid var(--svart);background:repeating-linear-gradient(90deg,#17191c 0 14px,#4b4f55 14px 18px);background-size:18px 100%}
+.kor .rem{animation:rull 1s linear infinite}
+@keyframes rull{to{background-position-x:18px}}@keyframes gunga{50%{transform:translateY(-3px)}}
+.tal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin-top:26px}
+.stor{font-size:36px;display:block}
+.logik{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px}
+dl{margin:0;display:grid;gap:18px}dt{font-weight:600;color:var(--dim)}dd{margin:0;font-size:18px;max-width:62ch}
+.regler{margin:0;padding:0;list-style:none}.regler li{padding:10px 12px;border-top:1px solid var(--line)}
+.regler li.galler{background:var(--hall);color:var(--svart);font-weight:600;border-radius:4px}
+.gra{background:var(--soft)}
+.rad{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:12px}.rad h2{margin:0}
+.rad button{min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:none;color:inherit;font:500 16px Barlow,sans-serif;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-weight:600;color:var(--dim)}th,td{padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td div+div{margin-top:3px}.hel{white-space:nowrap}.saknas{color:var(--dim)}.bra{color:var(--bra);font-weight:600}.fel{color:var(--larm);font-weight:600}
+.logg{list-style:none;margin:0;padding:0}.logg li{display:grid;grid-template-columns:7.5em 9em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}.logg time,.logg .var{color:var(--dim)}.logg p+p{color:var(--dim);max-width:70ch}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--lank);outline-offset:2px}
+@media(max-width:820px){.logik{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.linje{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:22px}.linje li{flex-direction:row;align-items:stretch}.lampa{align-self:center;flex:none;margin:0 8px 0 0}
+.namn{width:112px;flex:none;border-radius:6px 0 0 6px;display:grid;place-items:center}.hylla{min-height:50px;flex-direction:row;justify-content:flex-start;padding:3px 6px;gap:5px}.lada{width:56px}
+.tal{grid-template-columns:repeat(2,minmax(0,1fr))}.logg li{grid-template-columns:auto 1fr}.logg li>div{grid-column:1/-1}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--dim);grid-row:1/9}.stack td>*{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="band hall" id="hall"><div class="in">
+  <div class="topp"><span>Mjukvaru-fabriken</span><span id="farsk" role="status">Hämtar läget …</span><button id="installera" hidden>Installera som skrivbordsapp</button></div>
+  <h1 id="rubrik">Startar bandet</h1>
+  <p id="lage">Panelen hämtar senaste läget från fabriken.</p>
+  <ol class="linje" id="linje" aria-label="Stationer från ticket till main"></ol>
+  <div class="rem" aria-hidden="true"></div>
+  <div class="tal" id="tal"></div>
+</div></section>
+
+<section class="band"><div class="in logik">
+  <div><h2>Så tänker fabriken nu</h2><dl>
+    <div><dt>Gör</dt><dd id="vad">–</dd></div>
+    <div><dt>Varför</dt><dd id="varfor">–</dd></div>
+    <div><dt>Härnäst</dt><dd id="harnast">–</dd></div></dl></div>
+  <div><h2>Reglerna den följer</h2><ol class="regler" id="regler"></ol></div>
+</div></section>
+
+<section class="band gra"><div class="in">
+  <div class="rad"><h2>Spårbarhet per ändring</h2><button id="alla" hidden>Visa alla ändringar</button></div>
+  <table class="stack"><thead><tr><th>Ticket</th><th>Krav</th><th>Gren och commit</th><th>Kod</th><th>Test</th><th>Läge</th></tr></thead><tbody id="spar"></tbody></table>
+</div></section>
+
+<section class="band"><div class="in"><h2>Vad som har hänt</h2><ol class="logg" id="logg"></ol></div></section>
+</main>
+<script>
+{
+const REPO='https://github.com/wingemo/mjukvaru-fabrik';
+const STEG=[['ticket','Ticket'],['gren','Gren'],['kod','Kod'],['test','Test'],['commit','Commit'],['pr','Pull request'],['kontroll','Kontroll'],['main','Main']];
+const REGLER=[['agare','Har ägaren bett om något? Då går det först.'],['pr','Finns en öppen pull request? Gör klart den innan något nytt påbörjas.'],['bugg','Finns en bugg? Den går före nya funktioner.'],['nytta','Välj annars det som ger användaren mest nytta.'],['spar','Krav, kod, test och dokumentation går i samma commit.'],['gron','Slå ihop till main bara när kontrollen är grön.']];
+const $=i=>document.getElementById(i);
+const el=(tagg,text,klass)=>{const e=document.createElement(tagg);if(text!=null)e.textContent=text;if(klass)e.className=klass;return e};
+const lank=(text,vag)=>{const a=el('a',text);a.href=REPO+vag;return a};
+const lista=v=>Array.isArray(v)?v:[];
+const stegnamn=s=>(STEG.find(x=>x[0]===s)||[0,'–'])[1];
+let nu=null,andringar=[],logg=[],vald=null,gammal=false;
+
+function klocka(iso){const d=new Date(iso);if(isNaN(d))return'';const idag=new Date().toDateString()===d.toDateString();
+  return (idag?'':d.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})+' ')+d.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})}
+
+function ritaLinje(){
+  $('linje').replaceChildren(...STEG.map(([id,namn])=>{
+    const li=el('li'),har=andringar.filter(a=>a.steg===id).sort((a,b)=>b.ticket-a.ticket),aktiv=nu?.arbetar&&nu.steg===id;
+    if(aktiv)li.className='aktiv';li.dataset.steg=id;
+    const lampa=el('span',null,'lampa');lampa.setAttribute('aria-hidden','true');
+    const hylla=el('div',null,'hylla');
+    if(har.length>3)hylla.append(el('span','+'+(har.length-2),'fler'));
+    for(const a of (har.length>3?har.slice(0,2):har).reverse()){
+      const b=el('button','#'+a.ticket,'lada'+(nu?.arbetar&&nu.ticket===a.ticket?' nu':''));
+      b.title=a.titel||'';b.setAttribute('aria-label',`Ticket ${a.ticket}: ${a.titel||''}`);b.setAttribute('aria-pressed',vald===a.ticket);
+      b.onclick=()=>{vald=vald===a.ticket?null:a.ticket;rita();if(vald)$('spar').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+      hylla.append(b)}
+    li.append(lampa,el('div',namn,'namn'),hylla);return li}));
+  $('hall').classList.toggle('kor',!!nu?.arbetar)}
+
+function ritaTal(){
+  const i=andringar.filter(a=>a.steg!=='main'&&a.steg!=='ticket').length,t=nu?.tester;
+  const rader=[[andringar.filter(a=>a.steg==='ticket').length,'väntar i kön'],[i,'på bandet just nu'],[andringar.filter(a=>a.steg==='main').length,'klara i main'],[t?`${t.ok} av ${t.totalt}`:'–','tester gröna senast']];
+  $('tal').replaceChildren(...rader.map(([n,text])=>{const d=el('div');d.append(el('span',n,'stor'),el('span',text));return d}))}
+
+function ritaSpar(){
+  const rader=andringar.filter(a=>vald==null||a.ticket===vald).sort((a,b)=>b.ticket-a.ticket);
+  $('alla').hidden=vald==null;
+  const cell=(rubrik,delar)=>{const td=el('td');td.dataset.l=rubrik;for(const d of delar.length?delar:[el('div','inte än','saknas')]){if(d.tagName==='DIV')td.append(d);else{const r=el('div');r.append(d);td.append(r)}}return td};
+  $('spar').replaceChildren(...rader.map(a=>{
+    const tr=el('tr'),gren=a.gren||'main';
+    const ute=a.steg==='main'||a.pushad,visa=f=>f.replace(/[/_]/g,'$&\u200b');
+    const fil=(f,namn=visa(f))=>ute?lank(namn,`/blob/${a.steg==='main'?'main':gren}/${f}`):el('div',namn);
+    const tester=lista(a.test).map(f=>fil(f));if(a.tester)tester.push(el('div',`${a.tester.ok} av ${a.tester.totalt} gröna`,a.tester.ok===a.tester.totalt?'bra':'fel'));
+    const lage=[el('div',stegnamn(a.steg))];if(a.pr)lage.push(lank('Pull request '+a.pr,'/pull/'+a.pr));
+    if(a.kontroll)lage.push(el('div','Kontroll: '+a.kontroll,a.kontroll==='grön'?'bra':a.kontroll==='röd'?'fel':'saknas'));
+    tr.append(cell('Ticket',[lank('#'+a.ticket,'/issues/'+a.ticket),el('div',a.titel||'')]),
+      cell('Krav',lista(a.krav).map(k=>{const d=fil(`docs/krav/${k}.md`,k);d.classList.add('hel');return d})),
+      cell('Gren, commit',[a.gren&&a.pushad?lank(a.gren,'/tree/'+a.gren):a.gren&&el('div',a.gren),a.commit&&a.pushad?lank(a.commit,'/commit/'+a.commit):a.commit&&el('div',a.commit)].filter(Boolean)),
+      cell('Kod',lista(a.kod).map(f=>fil(f))),cell('Test',tester),cell('Läge',lage));return tr}));
+  if(!rader.length){const tr=el('tr'),td=el('td','Inga ändringar än. Den första dyker upp här när fabriken skapar en ticket.');td.colSpan=6;tr.append(td);$('spar').append(tr)}}
+
+function ritaLogg(){
+  const rader=logg.filter(l=>vald==null||l.ticket===vald);
+  $('logg').replaceChildren(...rader.map(l=>{const li=el('li'),d=el('div'),t=el('time',klocka(l.tid));t.dateTime=l.tid||'';
+    d.append(el('p',l.vad||''));if(l.varfor)d.append(el('p',l.varfor));li.append(t,el('span',(l.ticket?'#'+l.ticket+' ':'')+stegnamn(l.steg),'var'),d);return li}));
+  if(!rader.length)$('logg').append(el('li','Loggen är tom.'))}
+
+function ritaNu(){
+  $('regler').replaceChildren(...REGLER.map(([id,text])=>{const li=el('li',text);if(nu?.arbetar&&nu.regel===id){li.className='galler';li.setAttribute('aria-current','true')}return li}));
+  if(!nu)return;
+  $('rubrik').textContent=nu.rubrik||'Fabriken vilar';$('lage').textContent=nu.arbetar?`Station ${stegnamn(nu.steg)}${nu.ticket?', ticket #'+nu.ticket:''}. ${nu.lage||''}`:nu.lage||'';
+  $('vad').textContent=nu.vad||'–';$('varfor').textContent=nu.varfor||'–';$('harnast').textContent=nu.harnast||'–';tid()}
+
+function tid(){if(!nu?.uppdaterad)return;const m=Math.round((Date.now()-new Date(nu.uppdaterad))/6e4);
+  $('farsk').textContent=(gammal?'Ingen kontakt just nu. ':'')+(m<1?'Uppdaterad nyss':m<60?`Uppdaterad för ${m} min sedan`:'Uppdaterad '+klocka(nu.uppdaterad))}
+
+function rita(){ritaNu();ritaLinje();ritaTal();ritaSpar();ritaLogg()}
+$('alla').onclick=()=>{vald=null;rita()};
+rita();setInterval(tid,3e4);
+
+(async()=>{
+  const db=await window.claude?.use('db');
+  const tyst=()=>{gammal=true;if(nu)tid();else{$('farsk').textContent='Ingen kontakt';$('rubrik').textContent='Panelen når inte fabriken';$('lage').textContent='Öppna sidan när du är inloggad på claude.ai, eller försök igen om en stund.'}};
+  if(!db)return tyst();
+  const timer=setTimeout(tyst,1e4);
+  const farsk=s=>{if(!s.metadata.fromCache){clearTimeout(timer);gammal=false}};
+  db.doc('fabrik/nu').onSnapshot(s=>{farsk(s);if(s.exists)nu=s.data();else if(!s.metadata.fromCache){$('farsk').textContent='';$('rubrik').textContent='Fabriken har inte startat än'}rita()},tyst);
+  db.collection('andringar').onSnapshot(s=>{farsk(s);andringar=s.docs.map(d=>d.data());rita()},tyst);
+  db.collection('logg').orderBy('tid','desc').limit(60).onSnapshot(s=>{farsk(s);logg=s.docs.map(d=>d.data());rita()},tyst);
+})();
+(async()=>{
+  const d=await window.claude?.use('desktop');if(!d?.install)return;
+  const k=$('installera'),visa=async()=>{k.hidden=await d.install.state()!=='available'};
+  k.onclick=async()=>{try{await d.install.request()}catch{}visa()};visa();
+})().catch(()=>{});
+}
+</script>
+</body>
+</html>
