@@ -1,6 +1,6 @@
 """Tester för spårbarhetskontrollen.
 
-@krav KRAV-001
+@krav KRAV-001, KRAV-002
 """
 import subprocess
 import sys
@@ -21,6 +21,9 @@ class Bas(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.rot = Path(tmp.name)
         self.krav("KRAV-001", "#1")
+        self.skriv("CLAUDE.md", "@docs/INSTRUKTION.md\n@docs/BESLUT.md\n")
+        self.skriv("docs/INSTRUKTION.md", "Gör så här.\n")
+        self.beslut("| B-001 | 2026-01-01 | Beslut | Skäl | #1 |")
         self.skriv("src/a.py", f"# {T} KRAV-001\n")
         self.skriv("tests/test_a.py", f"# {T} KRAV-001\n")
         self.matris()
@@ -33,6 +36,11 @@ class Bas(unittest.TestCase):
     def krav(self, kid, tickets, status="aktivt"):
         self.skriv(f"docs/krav/{kid}.md",
                    f"---\nid: {kid}\ntitel: T\nstatus: {status}\ntickets: {tickets}\n---\n")
+
+    def beslut(self, *rader):
+        self.skriv("docs/BESLUT.md", "\n".join(
+            ["| Nr | Datum | Beslut | Varför | Ticket |", "|---|---|---|---|---|",
+             *rader]) + "\n")
 
     def matris(self):
         self.skriv("docs/sparbarhet.md", s.bygg_matris(
@@ -80,6 +88,32 @@ class Kontrollera(Bas):
     def test_inaktuell_matris(self):
         self.skriv("src/b.py", f"# {T} KRAV-001\n")
         self.assertIn("inaktuell", s.kontrollera(self.rot)[0])
+
+
+class Styrning(Bas):
+    def fel(self):
+        return s.kontrollera(self.rot)
+
+    def test_instruktion_saknas(self):
+        (self.rot / "docs/INSTRUKTION.md").unlink()
+        self.assertEqual(self.fel(), ["docs/INSTRUKTION.md saknas"])
+
+    def test_beslutslogg_saknas(self):
+        (self.rot / "docs/BESLUT.md").unlink()
+        self.assertEqual(self.fel(), ["docs/BESLUT.md saknas"])
+
+    def test_instruktionen_lases_inte_in(self):
+        self.skriv("CLAUDE.md", "@docs/BESLUT.md\n")
+        self.assertEqual(self.fel(), ["CLAUDE.md läser inte in docs/INSTRUKTION.md"])
+
+    def test_beslut_utan_motivering(self):
+        self.beslut("| B-001 | 2026-01-01 | Beslut |  | #1 |")
+        self.assertEqual(self.fel(), ["docs/BESLUT.md: beslut 1 är inte helt ifyllt"])
+
+    def test_beslut_med_fel_nummer(self):
+        self.beslut("| B-001 | 2026-01-01 | A | B | #1 |",
+                    "| B-003 | 2026-01-01 | A | B | #1 |")
+        self.assertEqual(self.fel(), ["docs/BESLUT.md: B-003 borde vara B-002"])
 
 
 class Historik(Bas):
