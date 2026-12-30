@@ -1,0 +1,20 @@
+name: Kontroll
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  issues: read
+jobs:
+  kontroll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 scripts/sparbarhet.py kontrollera
+      - run: python3 scripts/sparbarhet.py historik --github
+        env:
+          GH_TOKEN: ${{ github.token }}
