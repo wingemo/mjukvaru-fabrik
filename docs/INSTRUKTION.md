@@ -24,7 +24,9 @@ appar.
 Ramar:
 
 - Det ska synas och röra sig. Ägaren vill se flödet, inte läsa om det.
-- Panelen visar bara det som verkligen har hänt.
+- Mörk neonfabrik efter ägarens bild: ticket, fem roller, gul kvalitetsgrind och
+  pull request, med lysande flöden emellan.
+- Panelen visar bara det som verkligen har hänt. Inga påhittade mätvärden.
 - Vanlig HTML, CSS och JavaScript i en fil, utan byggsteg och utan paket.
 - Ska fungera bra på mobil, som skrivbordsapp, med tangentbord och skärmläsare.
 

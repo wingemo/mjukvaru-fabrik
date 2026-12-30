@@ -11,3 +11,4 @@ Nyaste beslutet står sist. Ändra inte gamla rader. Skriv en ny rad om ett besl
 | B-004 | 2026-12-30 | Vanlig HTML, CSS och JavaScript utan byggsteg och paket | Inget att uppdatera eller installera, och lätt att testa varje dag | #3 |
 | B-005 | 2026-12-30 | Kontrollpanelen är en artifact som även kan installeras som skrivbordsapp | Uppdateras direkt medan fabriken arbetar, utan egen server, och samma sida fungerar på mobil och dator | #6 |
 | B-006 | 2026-12-30 | Playwright används bara i testerna, aldrig i det användaren får | Gränssnitt måste provas i en riktig webbläsare | #6 |
+| B-007 | 2026-12-30 | Panelen är en mörk neonfabrik med fem roller och en automatisk kvalitetsgrind, utan mänsklig granskning | Ägaren skickade en förebild och vill att fabriken gör allt själv | #8 |
