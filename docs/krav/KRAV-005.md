@@ -2,7 +2,7 @@
 id: KRAV-005
 titel: Ägaren kan följa fabrikens arbete live
 status: aktivt
-tickets: #6, #7, #8, #10, #17, #18, #19, #20, #21
+tickets: #6, #7, #8, #10, #17, #18, #19, #20, #21, #22
 ---
 
 ## Krav
@@ -32,5 +32,6 @@ och test hänger ihop.
 - Den som har stängt av rörelser i sin enhet slipper dem.
 - Spårbarheten länkar till GitHub, men bara till sådant som är pushat.
 - Text från data visas alltid som text.
+- Tangentbordets fokus ligger kvar när panelen ritas om.
 - Panelen förklarar när den inte når sina data.
 - Den fungerar från 360 pixlars bredd och kan installeras som skrivbordsapp.

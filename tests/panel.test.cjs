@@ -313,6 +313,24 @@ test("en röd kontroll syns med text och färg i pipelinen", async () => {
   }
 });
 
+test("tangentbordets fokus ligger kvar när panelen ritas om", async () => {
+  await oppna(allt);
+  const fokus = () => sida.evaluate(() => { const e = document.activeElement, r = e.closest("[data-ticket]"); return `${r?.dataset.ticket} ${e.tagName}`; });
+  const ny = (steg) => sida.evaluate((a) => window.andra("andringar", a), ANDRINGAR.map((a) => (a.ticket === 6 ? { ...a, steg } : a)));
+  await sida.locator(".bana[data-ticket='6']").focus();
+  await sida.keyboard.press("Enter");
+  assert.equal(await fokus(), "6 BUTTON");
+  await sida.keyboard.press("Enter");
+  await ny("test");
+  assert.equal(await fokus(), "6 BUTTON");
+  await sida.locator("#spar a", { hasText: "#1" }).focus();
+  await ny("commit");
+  assert.equal(await fokus(), "1 A");
+  await sida.locator("#ticket a").focus();
+  await ny("pr");
+  assert.equal(await sida.evaluate(() => document.activeElement.textContent), "Öppna ticketen");
+});
+
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
   await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 } });
   for (const width of [360, 720, 1281]) {
