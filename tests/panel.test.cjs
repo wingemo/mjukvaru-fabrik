@@ -286,6 +286,23 @@ test("reprisen visar bara det som hade hänt då", async () => {
   assert.equal(await sida.locator("#logg li").count(), 6);
 });
 
+test("bilden följer reprisen även när en ändring är vald", async () => {
+  await oppna(allt);
+  await sida.clock.install();
+  await sida.click(".bana[data-ticket='1']");
+  await sida.click("#spela");
+  await sida.clock.runFor(2300);
+  assert.equal(await text("#rubrik"), "Skrev sidan");
+  assert.match(await text("#ticket"), /Ticket #6/);
+  assert.equal(await sida.locator("#alla").isHidden(), true);
+  await sida.clock.runFor(2300);
+  assert.match(await text("#ticket"), /Ticket #1/);
+  await sida.click("#spela");
+  await sida.click(".bana[data-ticket='1']");
+  assert.equal(await text("#spela"), "Spela upp flödet");
+  assert.match(await text("#ticket"), /Ticket #1/);
+});
+
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
   await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 } });
   for (const width of [360, 720, 1281]) {
