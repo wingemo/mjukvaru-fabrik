@@ -244,6 +244,18 @@ test("bilden ligger rätt efter att man har zoomat in, rullat och zoomat ut", as
   assert.equal(await lage(), 0);
 });
 
+test("de nyaste klara ändringarna syns och det framgår hur många som är dolda", async () => {
+  const klara = Array.from({ length: 15 }, (_, i) => ({ ...ANDRINGAR[0], ticket: i + 1, steg: "main" }));
+  const rader = () => sida.locator(".bana").evaluateAll((l) => l.map((e) => +e.dataset.ticket));
+  await oppna({ ...allt, andringar: klara });
+  assert.deepEqual(await rader(), [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4]);
+  assert.equal(await text("#flerbanor"), "Visa 3 till");
+  await sida.click("#flerbanor");
+  assert.equal((await rader()).length, 15);
+  await oppna(allt);
+  assert.equal(await sida.locator("#flerbanor").isHidden(), true);
+});
+
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
   await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 } });
   for (const width of [360, 720, 1281]) {
