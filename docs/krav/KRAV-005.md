@@ -2,7 +2,7 @@
 id: KRAV-005
 titel: Ägaren kan följa fabrikens arbete live
 status: aktivt
-tickets: #6, #7, #8, #10, #17, #18
+tickets: #6, #7, #8, #10, #17, #18, #19
 ---
 
 ## Krav
@@ -25,7 +25,8 @@ och test hänger ihop.
 - Varje ändring har en pipeline där klara steg fylls, och grenarna ritas som ett
   träd. Pågående visas först, sedan kön och de senast klara. Det framgår hur
   många som är dolda.
-- Flödet går att spela upp i repris från loggen. Reprisen är tydligt märkt.
+- Flödet går att spela upp i repris från loggen. Reprisen är tydligt märkt
+  och visar bara det som hade hänt vid varje steg.
 - Den som har stängt av rörelser i sin enhet slipper dem.
 - Spårbarheten länkar till GitHub, men bara till sådant som är pushat.
 - Text från data visas alltid som text.

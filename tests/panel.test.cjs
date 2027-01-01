@@ -256,6 +256,36 @@ test("de nyaste klara ändringarna syns och det framgår hur många som är dold
   assert.equal(await sida.locator("#flerbanor").isHidden(), true);
 });
 
+test("reprisen visar bara det som hade hänt då", async () => {
+  const klar = { ...ANDRINGAR[0], steg: "main", kontroll: "grön" };
+  const logg = ["ticket", "kod", "test", "commit", "kontroll", "main"]
+    .map((steg, i) => ({ tid: `2026-12-30T17:0${i}:00Z`, ticket: 1, steg, vad: steg })).reverse();
+  await oppna({ "fabrik/nu": { ...NU, ticket: 1, steg: "main" }, andringar: [klar], logg });
+  await sida.clock.install();
+  await sida.click("#spela");
+  const ser = async () => (await text("#pr")) + (await text("#spar")) + (await text("#matare"));
+  const vidare = () => sida.clock.runFor(2200);
+  assert.doesNotMatch(await ser(), /#2|17 av 17|17\/17|1c01949|a\.py|21\/22/);
+  assert.equal(await sida.locator(".grind li.ok").count(), 0);
+  assert.equal(await sida.locator("#logg li").count(), 1);
+  await vidare();
+  assert.match(await ser(), /a\.py/);
+  assert.doesNotMatch(await ser(), /b\.py|17 av 17/);
+  await vidare();
+  assert.match(await ser(), /b\.py/);
+  assert.doesNotMatch(await ser(), /17 av 17|1c01949/);
+  await vidare();
+  assert.match(await ser(), /17 av 17.*1c01949/);
+  assert.doesNotMatch(await ser(), /#2/);
+  await vidare();
+  assert.match(await ser(), /Pull request #2.*Kontroll köar/);
+  await vidare();
+  assert.equal(await text(".dom"), "Släpps igenom");
+  await vidare();
+  assert.match(await text("#matare"), /21\/22/);
+  assert.equal(await sida.locator("#logg li").count(), 6);
+});
+
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
   await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 } });
   for (const width of [360, 720, 1281]) {
