@@ -160,7 +160,11 @@ let nu=null,andringar=[],logg=[],vald=null,gammal=false,repris=0;
 
 // Ritar bara om när något har ändrats, så att pågående rörelser inte avbryts.
 const senast={};
-const omNytt=(id,data,rit)=>{const k=JSON.stringify(data);if(senast[id]===k)return;senast[id]=k;rit()};
+const omNytt=(id,data,rit)=>{const k=JSON.stringify(data);if(senast[id]===k)return;senast[id]=k;behallFokus(rit)};
+// Knappar och länkar byts ut när något ritas om. Fokus flyttas då till motsvarande nya.
+const nyckel=e=>(e.closest('[data-ticket]')?.dataset.ticket||'')+'|'+(e.classList.contains('bana')?'':e.textContent);
+function behallFokus(rit){const f=document.activeElement,hem=f?.matches('a,button')&&f.parentElement.closest('[id]'),n=hem&&nyckel(f);rit();
+  if(hem&&!f.isConnected)[...hem.querySelectorAll('a,button')].find(e=>nyckel(e)===n)?.focus({preventScroll:true})}
 
 function klocka(iso){const d=new Date(iso);if(isNaN(d))return'';const idag=new Date().toDateString()===d.toDateString();
   return (idag?'':d.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})+' ')+d.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})}
@@ -293,7 +297,7 @@ function ritaSpar(){
   $('alla').hidden=valt()==null;
   const cell=(rubrik,delar)=>{const td=el('td');td.dataset.l=rubrik;for(const d of delar.length?delar:[el('div','inte än','saknas')]){if(d.tagName==='DIV')td.append(d);else{const r=el('div');r.append(d);td.append(r)}}return td};
   $('spar').replaceChildren(...rader.map(a=>{
-    const tr=el('tr'),gren=a.gren||'main';
+    const tr=el('tr'),gren=a.gren||'main';tr.dataset.ticket=a.ticket;
     const ute=a.steg==='main'||a.pushad,visa=f=>f.replace(/[/_]/g,'$&\u200b');
     const fil=(f,namn=visa(f))=>ute?lank(namn,`/blob/${a.steg==='main'?'main':gren}/${f}`):el('div',namn);
     const tester=lista(a.test).map(f=>fil(f));if(a.tester)tester.push(el('div',`${a.tester.ok} av ${a.tester.totalt} gröna`,a.tester.ok===a.tester.totalt?'bra':'fel'));
