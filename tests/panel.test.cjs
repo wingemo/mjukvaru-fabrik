@@ -303,6 +303,16 @@ test("bilden följer reprisen även när en ändring är vald", async () => {
   assert.match(await text("#ticket"), /Ticket #1/);
 });
 
+test("en röd kontroll syns med text och färg i pipelinen", async () => {
+  for (const arbetar of [true, false]) {
+    await oppna({ "fabrik/nu": { ...NU, arbetar, ticket: 1, steg: "kontroll" }, andringar: [{ ...ANDRINGAR[0], kontroll: "röd" }], logg: LOGG });
+    assert.equal(await text(".bana > span:last-child"), "Kontroll röd");
+    const station = sida.locator(".bana .ror > span").nth(6);
+    assert.equal(await station.textContent(), "✕");
+    assert.equal(await station.evaluate((e) => getComputedStyle(e).borderColor), "rgb(255, 138, 122)");
+  }
+});
+
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
   await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 } });
   for (const width of [360, 720, 1281]) {

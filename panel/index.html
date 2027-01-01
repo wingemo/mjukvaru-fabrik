@@ -59,7 +59,7 @@ button,.knapp{font:600 16px Rajdhani,sans-serif;letter-spacing:.04em;min-height:
 .bana{font:inherit;letter-spacing:0;grid-template-columns:minmax(0,240px) minmax(0,1fr) 9em;gap:6px 20px;align-items:center;justify-items:stretch;place-items:initial;align-items:center;display:grid;width:100%;padding:12px 0;border:0;border-radius:0;border-top:1px solid var(--line);background:none;text-align:start}
 #flerbanor{margin-top:14px}.bana b{display:block;font-weight:600}.bana .titel{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;color:var(--dim)}.bana[aria-pressed=true] b{color:var(--cyan)}
 .ror{display:grid;grid-template-columns:26px repeat(7,minmax(0,1fr) 26px);align-items:center}.ror i{height:8px;background:#14233f;margin:0 -2px}.ror i.full{background:repeating-linear-gradient(90deg,#1f56d8 0 18px,#8cf5ec 18px 28px);background-size:28px 100%}.ror i.ror-sig{animation:flode .8s linear infinite}
-.ror span{width:26px;height:26px;border-radius:50%;border:2px solid #2a4170;background:var(--bg);display:grid;place-items:center;font-size:14px;line-height:1;font-weight:700;z-index:1}.ror span.klar{border-color:var(--cyan);color:var(--cyan);background:#06303a}.ror span.har{border-color:#fff;background:#0d4451;animation:puls 1.5s infinite}
+.ror span{width:26px;height:26px;border-radius:50%;border:2px solid #2a4170;background:var(--bg);display:grid;place-items:center;font-size:14px;line-height:1;font-weight:700;z-index:1}.ror span.klar{border-color:var(--cyan);color:var(--cyan);background:#06303a}.ror span.rod{border-color:var(--larm);color:var(--larm);background:#3a1418}.ror span.har{border-color:#fff;background:#0d4451;animation:puls 1.5s infinite}
 .stationer{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 9em;gap:20px;color:var(--dim);margin-bottom:8px}.stationer div{font-size:14px;display:flex;justify-content:space-between}.stationer div span{width:26px;display:flex;justify-content:center;white-space:nowrap}
 #trad{width:100%;display:block}#trad text{fill:var(--ink);font:500 14px Barlow,sans-serif}#trad .dov{fill:var(--dim)}#trad path{fill:none;stroke-width:4;stroke:var(--bla);stroke-linecap:round}#trad .glid{stroke:#cfe0ff;stroke-width:2;stroke-dasharray:6 18;animation:streck 1s linear infinite}#trad .stam{stroke:var(--cyan);stroke-width:6}#trad circle{fill:var(--bg);stroke:var(--bla);stroke-width:4}#trad .stamprick{stroke:var(--cyan)}#trad .varm{stroke:#fff}
 .rad{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:12px}.rad h2{margin:0}
@@ -245,13 +245,13 @@ function ritaBanor(){
   const rader=[...andringar].sort((a,b)=>(a.steg==='main')-(b.steg==='main')||plats(b.steg)-plats(a.steg)||(a.steg==='main'?b.ticket-a.ticket:a.ticket-b.ticket)),dolda=rader.length-12;
   $('flerbanor').hidden=dolda<1;$('flerbanor').textContent=allaBanor?'Visa färre':`Visa ${dolda} till`;if(!allaBanor)rader.length=Math.min(12,rader.length);
   $('banor').replaceChildren(...rader.map(a=>{
-    const p=plats(a.steg),klar=a.steg==='main',b=el('button',null,'bana'),namn=el('span'),ror=el('span',null,'ror'),kor=nu?.arbetar&&nu.ticket===a.ticket;
+    const p=plats(a.steg),klar=a.steg==='main',b=el('button',null,'bana'),namn=el('span'),ror=el('span',null,'ror'),kor=nu?.arbetar&&nu.ticket===a.ticket,rod=a.steg==='kontroll'&&a.kontroll==='röd';
     b.dataset.ticket=a.ticket;b.setAttribute('aria-pressed',valt()===a.ticket);b.onclick=()=>valj(a.ticket);
     namn.append(el('b','#'+a.ticket),el('span',a.titel||'','titel'));ror.setAttribute('aria-hidden','true');
     STEG.forEach((_,i)=>{if(i)ror.append(el('i',null,i<=p?'full'+(klar?'':' ror-sig'):''));
-      ror.append(el('span',i<p||klar?'✓':i===p&&kor?'●':'',i<p||klar?'klar':i===p?(kor?'har':'klar'):''))});
-    const lage=klar?'Klar i main':kor?stegnamn(a.steg)+' pågår':a.steg==='ticket'?'Väntar i kön':a.kontroll&&a.steg==='kontroll'?'Kontroll '+a.kontroll:stegnamn(a.steg)+' klar';
-    b.append(namn,ror,el('span',lage));return b}))}
+      ror.append(el('span',i<p||klar?'✓':i===p?(rod?'✕':kor?'●':''):'',i<p||klar?'klar':i===p?(rod?'rod':kor?'har':'klar'):''))});
+    const lage=klar?'Klar i main':rod?'Kontroll röd':kor?stegnamn(a.steg)+' pågår':a.steg==='ticket'?'Väntar i kön':a.kontroll&&a.steg==='kontroll'?'Kontroll '+a.kontroll:stegnamn(a.steg)+' klar';
+    b.append(namn,ror,el('span',lage,rod?'fel':''));return b}))}
 
 function ritaTrad(){
   const s=$('trad'),w=s.clientWidth||320,klara=andringar.filter(a=>a.steg==='main').sort((a,b)=>a.ticket-b.ticket).slice(-4);
