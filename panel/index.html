@@ -20,7 +20,7 @@ button,.knapp{font:600 16px Rajdhani,sans-serif;letter-spacing:.04em;min-height:
 .hall{position:relative;background:radial-gradient(60% 70% at 50% 45%,#0a2347,#030817 75%);isolation:isolate}
 .hall{padding-block:14px 0;padding-inline:0}.hall .topp{padding-inline:max(2vw,16px)}.topp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-bottom:14px}.topp h1{font-size:32px;margin-inline-end:auto}#farsk{color:var(--dim)}
 .nulage{padding-block:26px}#rubrik{font-size:28px;margin:0 0 4px}#lage{color:var(--dim);max-width:80ch}
-.duk{position:relative;overflow:hidden}.duk.stor{overflow-x:auto}.duk.liten:not(.stor){cursor:zoom-in}
+.duk{position:relative;overflow:clip}.duk.stor{overflow-x:auto}.duk.liten:not(.stor){cursor:zoom-in}
 .scen{position:relative;width:1500px;transform-origin:0 0;padding:58px 24px 26px;display:grid;grid-template-columns:212px minmax(0,1fr) 150px 218px;column-gap:62px;align-items:center;isolation:isolate}
 .scen .r,.scen h3,.scen .knapp{text-transform:uppercase;letter-spacing:.09em}
 #fond{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -222,8 +222,8 @@ const BILD=1500,NARA=.9;let stor=false;
 function skala(){
   const duk=$('duk'),scen=$('scen'),bredd=duk.clientWidth;if(!bredd)return;
   const hel=Math.min(1.15,bredd/BILD),liten=hel<.8;if(!liten)stor=false;
-  const k=stor?NARA:hel;scen.style.transform=`scale(${k})`;scen.style.marginInlineStart=Math.max(0,(bredd-BILD*k)/2)+'px';duk.style.height=scen.offsetHeight*k+'px';
-  duk.classList.toggle('liten',liten);duk.classList.toggle('stor',stor);$('zoom').hidden=!liten;$('zoom').textContent=stor?'Visa hela bilden':'Zooma in';$('zoom').setAttribute('aria-pressed',stor);ritaLedning()}
+  const k=stor?NARA:hel;scen.style.transform=`scale(${k})`;scen.style.marginInlineStart=Math.max(0,(bredd-BILD*k)/2)+'px';scen.style.marginInlineEnd=BILD*(k-1)+'px';duk.style.height=scen.offsetHeight*k+'px';
+  duk.classList.toggle('liten',liten);duk.classList.toggle('stor',stor);if(!stor)duk.scrollLeft=0;$('zoom').hidden=!liten;$('zoom').textContent=stor?'Visa hela bilden':'Zooma in';$('zoom').setAttribute('aria-pressed',stor);ritaLedning()}
 function zooma(andel){stor=!stor;skala();if(stor)$('duk').scrollLeft=BILD*NARA*andel-$('duk').clientWidth/2}
 $('zoom').onclick=()=>zooma(.42);
 $('duk').onclick=e=>{if(e.detail&&!stor&&$('duk').classList.contains('liten')){e.preventDefault();const r=$('duk').getBoundingClientRect();zooma((e.clientX-r.left)/r.width)}};

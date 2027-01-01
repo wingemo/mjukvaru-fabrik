@@ -229,6 +229,21 @@ test("tangentbordet kan öppna ticketen även i den lilla bilden", async () => {
   assert.equal(await text("#zoom"), "Zooma in");
 });
 
+test("bilden ligger rätt efter att man har zoomat in, rullat och zoomat ut", async () => {
+  const lage = () => sida.evaluate(() => Math.round(document.querySelector("#scen").getBoundingClientRect().left));
+  const rulla = () => sida.evaluate(() => { const d = document.querySelector("#duk"); d.scrollLeft = 9999; return d.scrollLeft + d.clientWidth; });
+  await oppna(allt, 390);
+  await sida.click("#zoom");
+  assert.ok((await rulla()) <= 1351, "går att rulla förbi bildens högerkant");
+  await sida.click("#zoom");
+  assert.equal(await lage(), 0);
+  await sida.click("#zoom");
+  await rulla();
+  await sida.setViewportSize({ width: 1360, height: 900 });
+  await sida.waitForFunction(() => document.querySelector("#zoom").hidden);
+  assert.equal(await lage(), 0);
+});
+
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
   await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 } });
   for (const width of [360, 720, 1281]) {
