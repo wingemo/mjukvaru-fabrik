@@ -272,13 +272,17 @@ function ritaTrad(){
   s.replaceChildren(...ut,...linjer,...prickar)}
 
 // Spelar upp loggen från början. Det verkliga läget kommer tillbaka när reprisen är slut.
+// Tar bort det som inte hade hänt vid stationen s. Testerna räknas som klara först när commiten finns.
+function daLaget(a,s){const p=plats(s),fran=(n,v)=>p>=n?v:undefined;
+  return{...a,steg:s,gren:fran(1,a.gren),kod:fran(2,a.kod),test:fran(3,a.test),tester:fran(4,a.tester),commit:fran(4,a.commit),pushad:fran(4,a.pushad),pr:fran(5,a.pr),
+    kontroll:s===a.steg?a.kontroll:s==='kontroll'?'köar':null}}
 function spela(){
   if(repris){clearInterval(repris);repris=0;visaLive();return}
   const handelser=[...live.logg].reverse().filter(l=>l.ticket&&plats(l.steg)>=0),steg={};let i=0;
   const nasta=()=>{const l=handelser[i++];if(!l){clearInterval(repris);repris=0;visaLive();return}
     steg[l.ticket]=l.steg;
-    andringar=live.andringar.filter(a=>steg[a.ticket]).map(a=>({...a,steg:steg[a.ticket],kontroll:steg[a.ticket]===a.steg?a.kontroll:steg[a.ticket]==='kontroll'?'köar':null}));
-    nu={...live.nu,arbetar:true,ticket:l.ticket,steg:l.steg,regel:null,rubrik:l.vad,lage:'',vad:l.vad,varfor:l.varfor,harnast:handelser[i]?.vad||'Tillbaka till nuläget.',repris:l.tid};rita()};
+    andringar=live.andringar.filter(a=>steg[a.ticket]).map(a=>daLaget(a,steg[a.ticket]));logg=handelser.slice(0,i).reverse();
+    nu={...live.nu,arbetar:true,tester:andringar.find(a=>a.ticket===l.ticket)?.tester,ticket:l.ticket,steg:l.steg,regel:null,rubrik:l.vad,lage:'',vad:l.vad,varfor:l.varfor,harnast:handelser[i]?.vad||'Tillbaka till nuläget.',repris:l.tid};rita()};
   andringar=[];repris=setInterval(nasta,2200);nasta()}
 function visaLive(){if(repris)return;({nu,andringar,logg}=live);rita()}
 
