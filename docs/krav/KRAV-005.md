@@ -2,7 +2,7 @@
 id: KRAV-005
 titel: Ägaren kan följa fabrikens arbete live
 status: aktivt
-tickets: #6, #7, #8, #10, #17, #18, #19, #20, #21, #22, #31, #32, #33, #34
+tickets: #6, #7, #8, #10, #17, #18, #19, #20, #21, #22, #31, #32, #33, #34, #9
 ---
 
 ## Krav
@@ -33,6 +33,7 @@ och test hänger ihop.
 - Flödet går att spela upp i repris från loggen. Reprisen är tydligt märkt
   och visar bara det som hade hänt vid varje steg. Bilden följer med även när en
   ändring är vald.
+- Under bilden visas bevisen, testerna, misstagen och besluten enligt KRAV-006.
 - Den som har stängt av rörelser i sin enhet slipper dem.
 - Spårbarheten länkar till GitHub, men bara till sådant som är pushat.
 - Text från data visas alltid som text.

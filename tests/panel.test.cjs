@@ -1,4 +1,4 @@
-// @krav KRAV-005
+// @krav KRAV-005, KRAV-006
 const { test, before, after, beforeEach, afterEach } = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -39,7 +39,8 @@ async function oppna(data, bredd = 1280) {
     const lyssnare = {};
     const dok = (x) => ({ exists: x != null, data: () => x, metadata: { fromCache: false } });
     const svar = { "fabrik/nu": dok, andringar: (l) => ({ docs: l.map(dok), metadata: { fromCache: false } }) };
-    svar.logg = svar.andringar;
+    svar.logg = svar.fakta = svar.andringar;
+    d = d && { fakta: [], ...d };
     const ref = (p, n) => ({ orderBy: () => ref(p, n), limit: (m) => ref(p, m),
       onSnapshot: (f) => { lyssnare[p] = f; f(svar[p](n ? d[p].slice(0, n) : d[p])); } });
     window.andra = (p, v) => lyssnare[p](svar[p](v));
@@ -395,8 +396,91 @@ test("långa ord i korten bryts inte mitt i", async () => {
   }
 });
 
+const KALLA = { tid: "2026-12-30T19:00:00Z", commit: "aaa1111", andrad: false };
+const BEVIS = { typ: "bevis", ...KALLA, andringar: {
+  1: { titel: "Grunden", skapad: "2026-12-30T16:00:00Z", kriterier: [{ text: "Stoppar fel", klar: true }, { text: "<b>Snabb</b>", klar: false }],
+    commit: "1c01949", tid: "2026-12-30T18:00:00Z", pr: 2, kontroll: { id: 77, resultat: "success" },
+    filer: [{ fil: "scripts/a.py", plus: 30, minus: 10 }, { fil: "bild.png", plus: null, minus: null }] },
+  4: { titel: "Räkna", skapad: "2026-12-30T16:00:00Z", kriterier: [] } } };
+const FAKTA = [BEVIS,
+  { typ: "tester", ...KALLA, sviter: [{ fil: "tests/b.py", tester: [{ namn: "går bra", ok: true }, { namn: "går sönder", ok: false }] },
+    { fil: "tests/c.js", tester: [{ namn: "fin", ok: true }] }] },
+  { typ: "lage", ...KALLA, misstag: [{ ticket: 9, titel: "Öppet fel", hittad: "2026-12-30T17:00:00Z" },
+    ...[8, 7, 6, 5, 4, 3].map((ticket) => ({ ticket, titel: "Rättat fel", hittad: "2026-12-30T17:00:00Z", rattad: "2026-12-30T18:00:00Z", commit: "bbb2222", atgard: "Laga det" })),
+    { ticket: 2, titel: "Fel app", hittad: "2026-12-30T17:00:00Z", bortvald: "2026-12-30T18:00:00Z" }] },
+  { typ: "beslut", ...KALLA, beslut: [{ nr: "B-001", datum: "2026-12-30", beslut: "Gör så", varfor: "För att", ticket: 3 }] }];
+const IMAIN = [{ ...ANDRINGAR[0], steg: "main", kontroll: "grön" }, ANDRINGAR[1]];
+
+test("bevisen visar punkter, ändrade rader och kontroll för ändringen i fokus", async () => {
+  await oppna({ "fabrik/nu": { ...NU, ticket: 1, steg: "main" }, andringar: IMAIN, logg: LOGG, fakta: FAKTA });
+  assert.equal(await text("#bevisrubrik"), "Bevis för #1");
+  assert.match(await text("#bevisom"), /Det tog 120 min|Det tog 2 h/);
+  assert.equal(await text("#kritrubrik"), "Skulle uppfylla: 1 av 2 avbockade");
+  assert.deepEqual(await sida.locator("#krit li").evaluateAll((l) => l.map((e) => e.className + e.textContent)), ["okStoppar fel", "<b>Snabb</b>"]);
+  assert.equal(await text("#diffrubrik"), "Ändrade rader: +30 −10");
+  assert.match(await text("#diff"), /\+30 −10.*binär fil/);
+  assert.equal(await sida.locator("#kollat li.ok").count(), 4);
+  assert.match(await text("#kollat"), /Panelen och git säger samma sak/);
+  assert.equal(await sida.locator("#kollat a").last().getAttribute("href"), "https://github.com/wingemo/mjukvaru-fabrik/actions/runs/77");
+  assert.match(await text("#bevis .kalla"), /Hämtat av skript.*commit aaa1111\./);
+  await sida.click(".bana[data-ticket='4']");
+  assert.match(await text("#bevis"), /Bevis för #4.*Inte inne i main än.*inga punkter att bocka av.*Ingen commit i main än/s);
+  assert.deepEqual(sidfel, []);
+});
+
+test("panelen säger ifrån när den inte stämmer med git", async () => {
+  await oppna({ "fabrik/nu": { ...NU, ticket: 1, steg: "main" }, andringar: [{ ...IMAIN[0], commit: "fffffff" }], logg: LOGG, fakta: FAKTA });
+  assert.match(await text("#kollat li.nej"), /Panelen säger fffffff.*men git säger 1c01949/);
+  await sida.evaluate((f) => window.andra("fakta", f), [{ ...BEVIS, andringar: { 1: { ...BEVIS.andringar[1], kontroll: { id: 78, resultat: "failure" } } } }]);
+  assert.deepEqual((await sida.locator("#kollat li.nej").allTextContents()).map((r) => r.split(" ").slice(0, 2).join(" ")), ["Kontrollen gav", "Panelen säger"]);
+});
+
+test("alla tester visas med namn och röda först", async () => {
+  await oppna({ ...allt, fakta: FAKTA });
+  assert.match(await text("#testlage"), /^2 av 3 gröna/);
+  assert.deepEqual(await sida.locator(".svit").evaluateAll((l) => l.map((d) => d.open)), [true, false]);
+  assert.deepEqual(await sida.locator(".svit").first().locator("li").allTextContents(), ["går sönder", "går bra"]);
+  assert.equal(await sida.locator(".svit .rutor .nej").count(), 1);
+});
+
+test("misstag och beslut visas öppet", async () => {
+  await oppna({ ...allt, fakta: FAKTA });
+  assert.equal(await text("#misstagslage"), "8 hittade, 1 inte åtgärdade än.");
+  const rader = () => sida.locator("#misstagen li").allTextContents();
+  assert.match((await rader())[0], /#9 Öppet fel.*Inte åtgärdat än/);
+  assert.match((await rader())[1], /Rättat .*: Laga det \(bbb2222\)/);
+  assert.equal((await rader()).length, 6);
+  await sida.click("#flermisstag");
+  assert.match((await rader()).at(-1), /Fel app.*Bortvalt/);
+  assert.match(await text("#besluten"), /B-001 Gör så.*För att.*#3/);
+});
+
+test("det som blockerar visas med hur länge", async () => {
+  const logg = [{ tid: new Date(Date.now() - 75 * 6e4).toISOString(), ticket: 1, steg: "kontroll", vad: "Väntar" }];
+  await oppna({ ...allt, logg });
+  assert.equal(await text("#hinder"), "#1 väntar på kontrollen hos GitHub sedan 75 min.");
+  await sida.evaluate((a) => window.andra("andringar", a), [{ ...ANDRINGAR[0], kontroll: "röd" }]);
+  assert.equal(await text("#hinder li.nej"), "Kontrollen är röd för #1 sedan 75 min.");
+  await sida.evaluate((a) => window.andra("andringar", a), IMAIN);
+  assert.equal(await text("#hinder li.ok"), "Inget blockerar just nu.");
+});
+
+test("bevis och fakta visas inte i förväg i reprisen", async () => {
+  const logg = ["ticket", "main"].map((steg, i) => ({ tid: `2026-12-30T17:0${i}:00Z`, ticket: 1, steg, vad: steg })).reverse();
+  await oppna({ "fabrik/nu": { ...NU, ticket: 1, steg: "main" }, andringar: IMAIN, logg, fakta: FAKTA });
+  const synliga = () => sida.locator("#bevis,.fakta").evaluateAll((l) => l.filter((e) => !e.hidden).map((e) => e.id));
+  await sida.clock.install();
+  await sida.click("#spela");
+  assert.deepEqual(await synliga(), []);
+  assert.equal(await text("#hinder"), "");
+  await sida.clock.runFor(2300);
+  assert.deepEqual(await synliga(), ["bevis"]);
+  await sida.clock.runFor(2300);
+  assert.deepEqual(await synliga(), ["bevis", "tester", "misstag", "beslut"]);
+});
+
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
-  await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 } });
+  await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 }, fakta: [{ ...BEVIS, andringar: { 9: { ...BEVIS.andringar[1], filer: [{ fil: "a/" + "z".repeat(90) + ".js", plus: 1, minus: 2 }] } } }, ...FAKTA.slice(1)] });
   for (const width of [360, 720, 1281]) {
     await sida.setViewportSize({ width, height: 900 });
     assert.ok((await sida.evaluate(() => document.documentElement.scrollWidth)) <= width, `${width}`);
