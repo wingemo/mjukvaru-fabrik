@@ -57,7 +57,7 @@ button,.knapp{font:600 16px Rajdhani,sans-serif;letter-spacing:.04em;min-height:
 .tankar{margin:0;display:grid;gap:18px}.tankar dt{color:var(--dim)}.tankar dd{margin:0;font-size:18px;max-width:62ch}
 .regler{margin:0;padding:0;list-style:none}.regler li{padding:10px 12px;border-top:1px solid var(--line)}.regler li.galler{background:#0d4451;border-radius:4px;font-weight:600;box-shadow:inset 0 0 0 1px var(--cyan)}
 .bana{font:inherit;letter-spacing:0;grid-template-columns:minmax(0,240px) minmax(0,1fr) 9em;gap:6px 20px;align-items:center;justify-items:stretch;place-items:initial;align-items:center;display:grid;width:100%;padding:12px 0;border:0;border-radius:0;border-top:1px solid var(--line);background:none;text-align:start}
-#flerbanor{margin-top:14px}.bana b{display:block;font-weight:600}.bana .titel{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;color:var(--dim)}.bana[aria-pressed=true] b{color:var(--cyan)}
+#flerbanor,#flerlogg{margin-top:14px}.bana b{display:block;font-weight:600}.bana .titel{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;color:var(--dim)}.bana[aria-pressed=true] b{color:var(--cyan)}
 .ror{display:grid;grid-template-columns:26px repeat(7,minmax(0,1fr) 26px);align-items:center}.ror i{height:8px;background:#14233f;margin:0 -2px}.ror i.full{background:repeating-linear-gradient(90deg,#1f56d8 0 18px,#8cf5ec 18px 28px);background-size:28px 100%}.ror i.ror-sig{animation:flode .8s linear infinite}
 .ror span{width:26px;height:26px;border-radius:50%;border:2px solid #2a4170;background:var(--bg);display:grid;place-items:center;font-size:14px;line-height:1;font-weight:700;z-index:1}.ror span.klar{border-color:var(--cyan);color:var(--cyan);background:#06303a}.ror span.rod{border-color:var(--larm);color:var(--larm);background:#3a1418}.ror span.har{border-color:#fff;background:#0d4451;animation:puls 1.5s infinite}
 .stationer{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 9em;gap:20px;color:var(--dim);margin-bottom:8px}.stationer div{font-size:14px;display:flex;justify-content:space-between}.stationer div span{width:26px;display:flex;justify-content:center;white-space:nowrap}
@@ -121,7 +121,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;fon
   <table class="stack"><thead><tr><th>Ticket</th><th>Krav</th><th>Gren och commit</th><th>Kod</th><th>Test</th><th>Läge</th></tr></thead><tbody id="spar"></tbody></table>
 </div></section>
 
-<section class="band gra"><div class="in"><h2>Vad som har hänt</h2><ol class="logg" id="logg"></ol></div></section>
+<section class="band gra"><div class="in"><h2>Vad som har hänt</h2><ol class="logg" id="logg"></ol><button id="flerlogg" hidden></button><p id="avkortad" hidden>Panelen hämtar de 500 senaste händelserna. Äldre finns inte med här, i mätarna eller i reprisen.</p></div></section>
 </main>
 <script>
 {
@@ -157,6 +157,9 @@ const senare=(a,b)=>(b.klar||'').localeCompare(a.klar||'')||b.ticket-a.ticket;
 const plats=s=>STEG.findIndex(x=>x[0]===s);
 const stilla=matchMedia('(prefers-reduced-motion:reduce)');
 // live är fabrikens verkliga läge. nu, andringar och logg är det som visas och skiljer sig bara under en repris.
+// Så många händelser hämtas, och så många visas innan man ber om fler.
+const GRANS=500,RADER=60;
+const avkortad=()=>live.logg.length>=GRANS;
 const live={nu:null,andringar:[],logg:[]};
 let nu=null,andringar=[],logg=[],vald=null,gammal=false,repris=0;
 
@@ -246,7 +249,7 @@ function ritaMatare(){
   const topp=Math.max(1,...hinkar),st=sv('svg',{viewBox:'0 0 120 26',preserveAspectRatio:'none',role:'img','aria-label':`${tider.length} händelser i loggen`});hinkar.forEach((n,i)=>st.append(sv('rect',{x:i*10+1,width:7,y:25-n/topp*24,height:Math.max(1,n/topp*24),fill:'#5fefe3'})));
   const sp=sv('svg',{viewBox:'0 0 120 26',preserveAspectRatio:'none',role:'img','aria-label':'Stationer över tid'}),pt=alla.map((l,i)=>`${alla.length>1?i/(alla.length-1)*120:60},${24-Math.max(0,plats(l.steg))/7*22}`);sp.append(sv('polyline',{points:pt.join(' '),fill:'none',stroke:'#5fefe3','stroke-width':1.5,'vector-effect':'non-scaling-stroke'}));
   const start=+new Date(egna[0]?.tid),slut=a?.steg==='main'||!pagar(a)?+new Date(egna.at(-1)?.tid):+new Date(nu.repris||nu.uppdaterad),min=Math.round((slut-start)/6e4),t=nu?.tester;
-  $('matare').replaceChildren(ruta('Loggar',st),ruta('Spår',sp),ruta('Tester',t?`${t.ok}/${t.totalt}`:'–'),ruta('I main',String(andringar.filter(x=>x.steg==='main').length)),ruta('Tid',isNaN(min)?'–':min<1?'< 1 min':min<120?min+' min':Math.round(min/60)+' h'))}
+  $('matare').replaceChildren(ruta('Loggar',st),ruta('Spår',sp),ruta('Tester',t?`${t.ok}/${t.totalt}`:'–'),ruta('I main',String(andringar.filter(x=>x.steg==='main').length)),ruta('Tid',isNaN(min)||avkortad()&&egna[0].steg!=='ticket'?'–':min<1?'< 1 min':min<120?min+' min':Math.round(min/60)+' h'))}
 
 let allaBanor=false;
 $('flerbanor').onclick=()=>{allaBanor=!allaBanor;rita()};
@@ -294,7 +297,7 @@ function spela(){
     steg[l.ticket]=l.steg;
     andringar=live.andringar.filter(a=>steg[a.ticket]).map(a=>daLaget(a,steg[a.ticket]));logg=handelser.slice(0,i).reverse();
     nu={...live.nu,arbetar:true,tester:andringar.find(a=>a.ticket===l.ticket)?.tester,ticket:l.ticket,steg:l.steg,regel:null,rubrik:l.vad,lage:'',vad:l.vad,varfor:l.varfor,harnast:handelser[i]?.vad||'Tillbaka till nuläget.',repris:l.tid};rita()};
-  andringar=[];repris=setInterval(nasta,2200);nasta()}
+  andringar=[];repris=setInterval(nasta,Math.max(180,Math.min(2200,9e4/handelser.length)));nasta()}
 function visaLive(){if(repris)return;({nu,andringar,logg}=live);rita()}
 
 function ritaSpar(){
@@ -314,8 +317,12 @@ function ritaSpar(){
       cell('Kod',lista(a.kod).map(f=>fil(f))),cell('Test',tester),cell('Läge',lage));return tr}));
   if(!rader.length){const tr=el('tr'),td=el('td','Inga ändringar än. Den första dyker upp här när fabriken skapar en ticket.');td.colSpan=6;tr.append(td);$('spar').append(tr)}}
 
+let allaRader=false;
+$('flerlogg').onclick=()=>{allaRader=!allaRader;rita()};
 function ritaLogg(){
-  const rader=logg.filter(l=>valt()==null||l.ticket===valt());
+  const rader=logg.filter(l=>valt()==null||l.ticket===valt()),dolda=rader.length-RADER;
+  $('flerlogg').hidden=dolda<1;$('flerlogg').textContent=allaRader?'Visa färre':`Visa ${dolda} äldre`;if(!allaRader)rader.length=Math.min(RADER,rader.length);
+  $('avkortad').hidden=!avkortad();
   $('logg').replaceChildren(...rader.map(l=>{const li=el('li'),d=el('div'),t=el('time',klocka(l.tid));t.dateTime=l.tid||'';
     d.append(el('p',l.vad||''));if(l.varfor)d.append(el('p',l.varfor));li.append(t,el('span',(l.ticket?'#'+l.ticket+' ':'')+stegnamn(l.steg),'var'),d);return li}));
   if(!rader.length)$('logg').append(el('li','Loggen är tom.'))}
@@ -333,7 +340,7 @@ function rita(){
   const lada=andringar.map(a=>[a.ticket,a.steg,a.titel,a.kontroll,a.commit,a.pr,a.bas,a.tester,a.klar]),puls=[nu?.arbetar,nu?.ticket,nu?.steg];
   $('spela').hidden=!live.logg.length;$('spela').textContent=repris?'Stoppa reprisen':'Spela upp flödet';
   ritaNu();omNytt('scen',[andringar,puls,valt()],ritaScen);omNytt('matare',[andringar,puls,valt(),logg,nu],ritaMatare);omNytt('banor',[lada,puls,valt(),allaBanor],ritaBanor);
-  omNytt('trad',[lada,puls,$('trad').clientWidth],ritaTrad);omNytt('spar',[andringar,valt()],ritaSpar);omNytt('logg',[logg,valt()],ritaLogg)}
+  omNytt('trad',[lada,puls,$('trad').clientWidth],ritaTrad);omNytt('spar',[andringar,valt()],ritaSpar);omNytt('logg',[logg,valt(),allaRader],ritaLogg)}
 $('spela').onclick=spela;
 const bredd=new ResizeObserver(()=>{omNytt('trad',['bredd',$('trad').clientWidth],ritaTrad);skala()});bredd.observe($('trad'));bredd.observe($('duk'));document.fonts?.ready.then(skala);
 $('alla').onclick=()=>{vald=null;rita()};
@@ -347,7 +354,7 @@ rita();setInterval(tid,3e4);
   const farsk=s=>{if(!s.metadata.fromCache){clearTimeout(timer);gammal=false}};
   db.doc('fabrik/nu').onSnapshot(s=>{farsk(s);if(s.exists)live.nu=s.data();else if(!s.metadata.fromCache){$('farsk').textContent='';$('rubrik').textContent='Fabriken har inte startat än'}visaLive()},tyst);
   db.collection('andringar').onSnapshot(s=>{farsk(s);live.andringar=s.docs.map(d=>d.data());visaLive()},tyst);
-  db.collection('logg').orderBy('tid','desc').limit(60).onSnapshot(s=>{farsk(s);live.logg=s.docs.map(d=>d.data());visaLive()},tyst);
+  db.collection('logg').orderBy('tid','desc').limit(GRANS).onSnapshot(s=>{farsk(s);live.logg=s.docs.map(d=>d.data());visaLive()},tyst);
 })();
 (async()=>{
   const d=await window.claude?.use('desktop');if(!d?.install)return;
