@@ -2,7 +2,7 @@
 id: KRAV-005
 titel: Ägaren kan följa fabrikens arbete live
 status: aktivt
-tickets: #6, #7, #8, #10, #17, #18, #19, #20, #21, #22, #31, #32, #33
+tickets: #6, #7, #8, #10, #17, #18, #19, #20, #21, #22, #31, #32, #33, #34
 ---
 
 ## Krav
@@ -21,6 +21,7 @@ och test hänger ihop.
 - Ticket, maskin, grind och pull request ligger alltid bredvid varandra som på
   ägarens bild. På små skärmar förminskas bilden. Den går att zooma
   in och ut utan att hamna fel.
+- Rubrikerna i korten krymper så att vanliga ord inte bryts mitt i.
 - Mätarna visar bara sådant som verkligen mäts. Räcker inte loggen till är tiden
   utelämnad, och panelen säger när äldre händelser saknas.
 - Panelen uppdateras utan omladdning, och flödet flyttar till nästa roll när

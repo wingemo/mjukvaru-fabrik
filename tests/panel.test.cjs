@@ -377,6 +377,24 @@ test("tiden och reprisen stämmer när loggen är lång", async () => {
   assert.equal(await sida.locator("#avkortad").isHidden(), false);
 });
 
+test("långa ord i korten bryts inte mitt i", async () => {
+  for (const titel of ["Tangentbordets fokus försvinner", "Spårbarhetskontrollen stoppar ändringar", "x".repeat(120)]) {
+    await oppna({ "fabrik/nu": { ...NU, ticket: 1 }, andringar: [{ ...ANDRINGAR[0], titel }], logg: LOGG });
+    const m = await sida.evaluate(() => [...document.querySelectorAll(".kort h3")].map((h) => {
+      const r = document.createRange();
+      r.setStart(h.firstChild, 0);
+      r.setEnd(h.firstChild, h.textContent.split(" ")[0].length);
+      return { rader: new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size, utanfor: h.scrollWidth > h.clientWidth + 1 || h.clientWidth > 190, storlek: parseFloat(h.style.fontSize) };
+    }));
+    assert.equal(m.length, 2);
+    for (const k of m) {
+      assert.equal(k.utanfor, false, titel);
+      if (titel[0] !== "x") assert.equal(k.rader, 1, titel);
+      assert.ok(k.storlek >= 13, titel);
+    }
+  }
+});
+
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
   await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 } });
   for (const width of [360, 720, 1281]) {
