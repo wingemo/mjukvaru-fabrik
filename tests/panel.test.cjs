@@ -346,6 +346,14 @@ test("röda tester syns med text och färg i pipelinen och rollen", async () => 
   assert.equal((await roller()).test, "klar");
 });
 
+test("pipelinen och trädet följer ordningen som ändringarna slogs ihop", async () => {
+  const klar = (ticket, klar) => ({ ...ANDRINGAR[0], ticket, steg: "main", klar });
+  await oppna({ ...allt, andringar: [klar(9, "2027-01-02T10:00:00Z"), klar(10, "2026-12-31T09:00:00Z"), klar(21, "2027-01-01T08:00:00Z"),
+    klar(22, "2027-01-01T09:00:00Z"), klar(23, "2027-01-02T09:00:00Z"), klar(3, undefined)] });
+  assert.deepEqual(await sida.locator(".bana").evaluateAll((l) => l.map((e) => +e.dataset.ticket)), [9, 23, 22, 21, 10, 3]);
+  assert.deepEqual(await sida.locator("#trad text").allTextContents(), ["main", "#21", "#22", "#23", "#9"]);
+});
+
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
   await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 } });
   for (const width of [360, 720, 1281]) {
