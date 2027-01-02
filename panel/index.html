@@ -152,6 +152,8 @@ const ROLLER=[
 const FASER=[['Planera','start',0,1],['Koda','kod',2,2],['Testa','bock',3,4],['Leverera','varv',5,7]];
 const NS='http://www.w3.org/2000/svg';
 const sv=(tagg,attr,text)=>{const e=document.createElementNS(NS,tagg);for(const k in attr)e.setAttribute(k,attr[k]);if(text!=null)e.textContent=text;return e};
+// Senast sammanslagen först. Saknas tiden räknas ändringen som äldst.
+const senare=(a,b)=>(b.klar||'').localeCompare(a.klar||'')||b.ticket-a.ticket;
 const plats=s=>STEG.findIndex(x=>x[0]===s);
 const stilla=matchMedia('(prefers-reduced-motion:reduce)');
 // live är fabrikens verkliga läge. nu, andringar och logg är det som visas och skiljer sig bara under en repris.
@@ -249,7 +251,7 @@ function ritaMatare(){
 let allaBanor=false;
 $('flerbanor').onclick=()=>{allaBanor=!allaBanor;rita()};
 function ritaBanor(){
-  const rader=[...andringar].sort((a,b)=>(a.steg==='main')-(b.steg==='main')||plats(b.steg)-plats(a.steg)||(a.steg==='main'?b.ticket-a.ticket:a.ticket-b.ticket)),dolda=rader.length-12;
+  const rader=[...andringar].sort((a,b)=>(a.steg==='main')-(b.steg==='main')||plats(b.steg)-plats(a.steg)||(a.steg==='main'?senare(a,b):a.ticket-b.ticket)),dolda=rader.length-12;
   $('flerbanor').hidden=dolda<1;$('flerbanor').textContent=allaBanor?'Visa färre':`Visa ${dolda} till`;if(!allaBanor)rader.length=Math.min(12,rader.length);
   $('banor').replaceChildren(...rader.map(a=>{
     const p=plats(a.steg),klar=a.steg==='main',b=el('button',null,'bana'),namn=el('span'),ror=el('span',null,'ror'),kor=nu?.arbetar&&nu.ticket===a.ticket,rod=i=>i===3&&rodaTester(a)||i===6&&rodKontroll(a);
@@ -261,7 +263,7 @@ function ritaBanor(){
     b.append(namn,ror,el('span',lage,rod(3)||rod(6)?'fel':''));return b}))}
 
 function ritaTrad(){
-  const s=$('trad'),w=s.clientWidth||320,klara=andringar.filter(a=>a.steg==='main').sort((a,b)=>a.ticket-b.ticket).slice(-4);
+  const s=$('trad'),w=s.clientWidth||320,klara=andringar.filter(a=>a.steg==='main').sort((a,b)=>senare(b,a)).slice(-4);
   let kvar=andringar.filter(a=>a.steg!=='main'&&plats(a.steg)>0),grenar=[];
   while(kvar.length){const n=kvar.filter(a=>!kvar.some(b=>b.ticket===a.bas)).sort((a,b)=>a.ticket-b.ticket);if(!n.length){grenar.push(...kvar);break}grenar.push(...n);kvar=kvar.filter(a=>!n.includes(a))}
   grenar=grenar.slice(0,10);
@@ -328,7 +330,7 @@ function tid(){if(nu?.repris){$('farsk').textContent='Repris från '+klocka(nu.r
   $('farsk').textContent=(gammal?'Ingen kontakt just nu. ':'')+(m<1?'Uppdaterad nyss':m<60?`Uppdaterad för ${m} min sedan`:'Uppdaterad '+klocka(nu.uppdaterad))}
 
 function rita(){
-  const lada=andringar.map(a=>[a.ticket,a.steg,a.titel,a.kontroll,a.commit,a.pr,a.bas,a.tester]),puls=[nu?.arbetar,nu?.ticket,nu?.steg];
+  const lada=andringar.map(a=>[a.ticket,a.steg,a.titel,a.kontroll,a.commit,a.pr,a.bas,a.tester,a.klar]),puls=[nu?.arbetar,nu?.ticket,nu?.steg];
   $('spela').hidden=!live.logg.length;$('spela').textContent=repris?'Stoppa reprisen':'Spela upp flödet';
   ritaNu();omNytt('scen',[andringar,puls,valt()],ritaScen);omNytt('matare',[andringar,puls,valt(),logg,nu],ritaMatare);omNytt('banor',[lada,puls,valt(),allaBanor],ritaBanor);
   omNytt('trad',[lada,puls,$('trad').clientWidth],ritaTrad);omNytt('spar',[andringar,valt()],ritaSpar);omNytt('logg',[logg,valt()],ritaLogg)}
