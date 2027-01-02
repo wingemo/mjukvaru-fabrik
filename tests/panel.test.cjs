@@ -331,6 +331,21 @@ test("tangentbordets fokus ligger kvar när panelen ritas om", async () => {
   assert.equal(await sida.evaluate(() => document.activeElement.textContent), "Öppna ticketen");
 });
 
+test("röda tester syns med text och färg i pipelinen och rollen", async () => {
+  for (const arbetar of [true, false]) {
+    await oppna({ "fabrik/nu": { ...NU, arbetar, ticket: 1, steg: "test" }, logg: LOGG,
+      andringar: [{ ...ANDRINGAR[0], steg: "test", kontroll: null, pr: null, tester: { ok: 14, totalt: 18 } }] });
+    assert.equal(await text(".bana > span:last-child"), "Tester röda");
+    assert.equal(await text(".bana .ror > span.rod"), "✕");
+    assert.equal((await roller()).test, "rod");
+    assert.equal(await sida.locator("[data-roll=test] .prickar").getAttribute("aria-label"), "Rött");
+    assert.equal(await sida.locator("[data-roll=test] .ikon").evaluate((e) => getComputedStyle(e).borderColor), "rgb(255, 138, 122)");
+  }
+  await oppna({ ...allt, andringar: [{ ...ANDRINGAR[0], kontroll: "röd" }] });
+  assert.equal((await roller()).gransk, "rod");
+  assert.equal((await roller()).test, "klar");
+});
+
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
   await oppna({ ...allt, andringar: [...ANDRINGAR, { ...ANDRINGAR[2], ticket: 9, titel: "x".repeat(120), gren: "claude/9-" + "y".repeat(80) }], "fabrik/nu": { ...NU, ticket: 9 } });
   for (const width of [360, 720, 1281]) {
