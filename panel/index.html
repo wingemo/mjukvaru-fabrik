@@ -28,7 +28,7 @@ button,.knapp{font:600 16px Rajdhani,sans-serif;letter-spacing:.04em;min-height:
 .gl{stroke-width:11;opacity:.18}.ka{stroke-width:2.2;opacity:.7}.st{stroke-width:2.5;stroke-dasharray:3 15;animation:streck 1.1s linear infinite}.slack .gl{opacity:.06}.slack .ka{opacity:.3}.slack .st{display:none}.arb .gl{opacity:.4}.arb .st{stroke:#fff;stroke-dasharray:14 22;animation-duration:.7s}
 .faser{list-style:none;display:flex;gap:30px;margin:0;padding:0;position:absolute;left:24px;top:14px;color:#7f9be0}.faser li{display:flex;align-items:center;gap:9px;font-size:17px}.faser svg{width:21px}.faser .nu{color:var(--cyan)}
 .kort{border:2px solid #4f8dff;border-radius:12px;background:linear-gradient(160deg,#0d2765,#060f2c 70%);box-shadow:0 0 14px #4f8dffcc,0 0 60px #2b6bff88,inset 0 0 26px #2b6bff44;padding:16px;display:grid;gap:12px;align-content:start;overflow-wrap:anywhere;min-height:392px}
-.kort .inre{border:1px solid #2a4c96;border-radius:8px;background:#0a1b4488;padding:14px 12px;display:grid;gap:12px;align-content:start}
+.kort,.kort .inre{grid-template-columns:minmax(0,1fr)}.kort .inre{border:1px solid #2a4c96;border-radius:8px;background:#0a1b4488;padding:14px 12px;display:grid;gap:12px;align-content:start}
 .kort h3{font-size:22px;font-weight:500;text-transform:none;letter-spacing:.01em;font-family:Barlow,sans-serif;line-height:1.25}.kort .r{color:#6f9dff;font-size:15px}.marke{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:500}.marke svg{width:30px;flex:none;color:#5b95ff}
 .kort dl{margin:0;display:grid;gap:9px;font-size:15px}.kort dt{color:#7f9be0;font-size:14px}.kort dd{margin:0}.kort .knapp{background:#1d50d6;border-color:#5f95ff;margin-top:auto}.kort code{border:1px solid #2a4c96;border-radius:4px;padding:5px 7px;display:block}
 .kort:first-of-type{transform:perspective(800px) rotateY(13deg)}#pr{transform:perspective(800px) rotateY(-13deg)}
@@ -217,7 +217,11 @@ function ritaScen(){
   ro.append(rad(`Grinden ${g.klara} av ${g.krav.length}`,g.oppen||null),rad(t?`Tester ${t.ok} av ${t.totalt}`:'Tester',t?t.ok===t.totalt:null),rad('Kontroll '+(inne?'grön':a?.kontroll||'inte startad'),inne||a?.kontroll==='grön'?true:a?.kontroll==='röd'?false:null),rad(inne?'Inne i main':'Inte i main än',inne||null));
   const bot=el('div',null,'bot');bot.append(ikon('robot'),el('span','AI-fabriken'),el('span','bot'));
   $('pr').replaceChildren(marke('pr','GitHub'),inre(el('div','Pull request'+(a?.pr?' #'+a.pr:''),'r'),el('h3',a?.pr?a.titel||'':'Inte öppnad än'),...(a?.gren?[el('code',a.gren+' → main')]:[]),ro,bot),...(a?.pr?[knapp('Öppna på GitHub','/pull/'+a.pr)]:[]));
-  skala()}
+  passaRubriker();skala()}
+
+// Krymper rubrikerna tills det längsta ordet får plats. Bara orimligt långa ord bryts.
+function passaRubriker(){for(const h of document.querySelectorAll('.kort h3')){let s=22;const forBred=()=>h.scrollWidth>h.clientWidth;
+  h.style.overflowWrap='normal';h.style.fontSize=s+'px';while(forBred()&&s>13)h.style.fontSize=--s+'px';if(forBred())h.style.overflowWrap='anywhere'}}
 
 // Drar de lysande ledningarna mellan korten efter var de faktiskt står på skärmen.
 function ritaLedning(){
@@ -342,7 +346,7 @@ function rita(){
   ritaNu();omNytt('scen',[andringar,puls,valt()],ritaScen);omNytt('matare',[andringar,puls,valt(),logg,nu],ritaMatare);omNytt('banor',[lada,puls,valt(),allaBanor],ritaBanor);
   omNytt('trad',[lada,puls,$('trad').clientWidth],ritaTrad);omNytt('spar',[andringar,valt()],ritaSpar);omNytt('logg',[logg,valt(),allaRader],ritaLogg)}
 $('spela').onclick=spela;
-const bredd=new ResizeObserver(()=>{omNytt('trad',['bredd',$('trad').clientWidth],ritaTrad);skala()});bredd.observe($('trad'));bredd.observe($('duk'));document.fonts?.ready.then(skala);
+const bredd=new ResizeObserver(()=>{omNytt('trad',['bredd',$('trad').clientWidth],ritaTrad);skala()});bredd.observe($('trad'));bredd.observe($('duk'));document.fonts?.ready.then(()=>{passaRubriker();skala()});
 $('alla').onclick=()=>{vald=null;rita()};
 rita();setInterval(tid,3e4);
 
