@@ -42,7 +42,7 @@ button,.knapp{font:600 16px Rajdhani,sans-serif;letter-spacing:.04em;min-height:
 .kod{margin:0;border:1px solid #245068;border-radius:4px;background:#040d1b;padding:6px 8px;min-height:74px;color:#a9d3e4;overflow:hidden;counter-reset:rad}.kod span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;counter-increment:rad}.kod span::before{content:counter(rad,decimal-leading-zero);color:#56718c;margin-inline-end:10px}.vantar .kod{color:#7089a3}
 .arbetar .kod span{animation:rad .5s steps(20) backwards}.arbetar .kod span:nth-child(2){animation-delay:.5s}.arbetar .kod span:nth-child(3){animation-delay:1s}.arbetar .kod span:last-child::after{content:"▍";color:var(--cyan);animation:blink 1s steps(2) infinite}
 .prickar{display:flex;align-items:center}.prickar i{width:27px;height:27px;border-radius:50%;border:2px solid #37768a;flex:none;display:grid;place-items:center;color:#5d93a2}.prickar i svg{width:15px}.prickar i+i{margin-inline-start:10px;position:relative}.prickar i+i::before{content:"";position:absolute;inset-inline-end:100%;width:10px;border-top:2px solid #37768a}
-.prickar .pa{border-color:var(--cyan);color:var(--cyan)}.prickar i.pa+.pa::before{border-color:var(--cyan)}.prickar .gar{border-color:#fff;color:#fff;animation:puls 1.5s infinite}
+.prickar .pa{border-color:var(--cyan);color:var(--cyan)}.prickar i.pa+.pa::before{border-color:var(--cyan)}.prickar .nej,.roll.rod .ikon{border-color:var(--larm);color:var(--larm)}.roll.rod .r+.r{color:var(--larm)}.prickar .gar{border-color:#fff;color:#fff;animation:puls 1.5s infinite}
 .insyn{text-align:center;font-size:15px;color:#9fd9e0;margin:8px 0 6px}
 .matare{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border:1px solid #245068;border-radius:6px;background:#040d1b;padding:8px 14px}.matare div{border-inline-start:1px solid #245068;padding-inline-start:12px}.matare div:first-child{border:0;padding:0}
 .matare span{font:600 14px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7fb3bf;display:block}.matare b{font:600 22px/1.2 Rajdhani,sans-serif;color:var(--cyan)}.matare svg{display:block;width:100%;height:26px}
@@ -137,7 +137,7 @@ const IK={
 hjarna:'<path d="M12 4a3.5 3.5 0 0 0-6 2.6A3.5 3.5 0 0 0 4 13a3.5 3.5 0 0 0 4 5.4A3 3 0 0 0 12 20zM12 4a3.5 3.5 0 0 1 6 2.6A3.5 3.5 0 0 1 20 13a3.5 3.5 0 0 1-4 5.4A3 3 0 0 1 12 20M8 10h4M12 14h4"/>',
 kod:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',kolv:'<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/>',
 lupp:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/>',dok:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
-start:'<circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/>',bock:'<path d="m5 13 4 4L19 7"/>',varv:'<path d="M19 9a8 8 0 0 0-14-1M5 4v4h4M5 15a8 8 0 0 0 14 1M19 20v-4h-4"/>',
+start:'<circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/>',kryss:'<path d="m6 6 12 12M18 6 6 18"/>',bock:'<path d="m5 13 4 4L19 7"/>',varv:'<path d="M19 9a8 8 0 0 0-14-1M5 4v4h4M5 15a8 8 0 0 0 14 1M19 20v-4h-4"/>',
 ticket:'<path d="M12 2 22 12 12 22 2 12zM12 8l4 4-4 4-4-4z"/>',pr:'<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 7.5v9M18 16.5V9a4 4 0 0 0-4-4h-3M13.500 2.500 11 5l2.500 2.500"/>',
 robot:'<rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V4M9 13v1.500M15 13v1.500M2 12v3M22 12v3"/><circle cx="12" cy="3" r="1"/>',
 grind:'<path d="M12 2 4 5v6c0 5 3.500 9 8 11 4.500-2 8-6 8-11V5zM8.500 12l2.500 2.500 4.500-5"/>'};
@@ -178,7 +178,10 @@ const valt=()=>repris?null:vald;
 const valj=nr=>{vald=!repris&&vald===nr?null:nr;if(repris)spela();else rita()};
 const iFokus=()=>andringar.find(a=>a.ticket===(valt()??nu?.ticket))||[...andringar].sort((a,b)=>b.ticket-a.ticket)[0];
 const pagar=a=>!!nu?.arbetar&&nu.ticket===a?.ticket;
-function rollLage(a,r){const p=plats(a?.steg);if(!a||p<r.fran)return'vantar';if(p>r.till)return'klar';return pagar(a)||(r.id==='gransk'&&a.kontroll==='köar')?'arbetar':p===0?'vantar':r.id==='gransk'&&a.kontroll!=='grön'?'vantar':'klar'}
+// Ett rött resultat syns så länge det gäller, även när fabriken vilar.
+const rodaTester=a=>plats(a?.steg)>=3&&!!a.tester&&a.tester.ok<a.tester.totalt;
+const rodKontroll=a=>a?.steg==='kontroll'&&a.kontroll==='röd';
+function rollLage(a,r){const p=plats(a?.steg);if(!a||p<r.fran)return'vantar';if(r.id==='test'&&rodaTester(a)||r.id==='gransk'&&rodKontroll(a))return'rod';if(p>r.till)return'klar';return pagar(a)||(r.id==='gransk'&&a.kontroll==='köar')?'arbetar':p===0?'vantar':r.id==='gransk'&&a.kontroll!=='grön'?'vantar':'klar'}
 function grindLage(a){
   const p=plats(a?.steg),t=a?.tester,krav=[['Tester gröna',!!t&&t.totalt>0&&t.ok===t.totalt],['Krav har kod och test',!!a&&lista(a.krav).length>0&&lista(a.kod).length>0&&lista(a.test).length>0],['Ticket har egen commit',p>=4&&!!a.commit],['Dokumentation i samma commit',p>=4&&!!a.commit],['Kontroll på GitHub grön',p>=6&&(a.kontroll==='grön'||p===7)]];
   return{krav,klara:krav.filter(k=>k[1]).length,oppen:krav.every(k=>k[1]),rod:a?.kontroll==='röd'}}
@@ -197,8 +200,8 @@ function ritaScen(){
     const lage=rollLage(a,r),d=el('div',null,'roll '+lage),ik=el('div',null,'ikon'),namn=el('div'),kod=el('div',null,'kod'),pr=el('div',null,'prickar');
     d.dataset.roll=r.id;ik.append(ikon(r.ikon));namn.append(el('div','Roll 0'+(i+1),'r'),el('div',r.namn,'r'));
     const rader=lage==='vantar'?['väntar på sin tur']:r.rad(a||{}).filter(Boolean);kod.append(...(rader.length?rader:['arbetar …']).slice(0,3).map(x=>el('span',x)));
-    const tanda={vantar:0,arbetar:2,klar:4}[lage];pr.setAttribute('role','img');pr.setAttribute('aria-label',{vantar:'Väntar',arbetar:'Arbetar',klar:'Klar'}[lage]);
-    ['start','kod','bock','varv'].forEach((n,k)=>{const c=el('i',null,k<tanda?(lage==='arbetar'&&k===1?'pa gar':'pa'):'');c.append(ikon(n));pr.append(c)});
+    const tanda={vantar:0,arbetar:2,klar:4,rod:2}[lage];pr.setAttribute('role','img');pr.setAttribute('aria-label',{vantar:'Väntar',arbetar:'Arbetar',klar:'Klar',rod:'Rött'}[lage]);
+    ['start','kod','bock','varv'].forEach((n,k)=>{const c=el('i',null,k<tanda?(lage==='arbetar'&&k===1?'pa gar':'pa'):lage==='rod'&&k===2?'nej':'');c.append(ikon(lage==='rod'&&k===2?'kryss':n));pr.append(c)});
     d.append(ik,namn,kod,pr);return d}));
 
   const g=grindLage(a),ul=el('ul');ul.append(...g.krav.map(([text,ok])=>{const li=el('li',null,ok?'ok':'');li.append(el('span',ok?'✓':'○'),el('span',text));return li}));
@@ -219,7 +222,7 @@ function ritaLedning(){
     if(klass==='arb'&&!stilla.matches)for(let i=0;i<3;i++){const c=sv('circle',{r:4,fill:'#fff',stroke:'none'});c.append(sv('animateMotion',{dur:'1.8s',begin:`${-i*.6}s`,repeatCount:'indefinite',path:d}));g.append(c)}ut.push(g)};
   [...$('roller').children].forEach((rad,i)=>{
     const lage=rollLage(a,ROLLER[i]),I=matt(rad.querySelector('.ikon')),S=matt(rad.querySelector('.prickar i:last-child')),x=M.v-6;
-    dra(`M${T.h} ${T.y}H${T.h+16}C${x} ${T.y} ${T.h+22} ${I.y} ${I.v} ${I.y}`,'#4d9bff',{vantar:'slack',arbetar:'arb',klar:'pa'}[lage]);
+    dra(`M${T.h} ${T.y}H${T.h+16}C${x} ${T.y} ${T.h+22} ${I.y} ${I.v} ${I.y}`,'#4d9bff',{vantar:'slack',arbetar:'arb',klar:'pa',rod:'pa'}[lage]);
     dra(`M${S.h} ${S.y}C${M.h+22} ${S.y} ${M.h-10} ${G.y} ${G.v+2} ${G.y}`,'#5fefe3',lage==='klar'?'pa':'slack')});
   dra(`M${G.h-2} ${G.y}H${P.v}`,'#4d9bff',grindLage(a).oppen?'arb':a?.pr?'pa':'slack');
   s.setAttribute('viewBox',`0 0 ${$('scen').offsetWidth} ${$('scen').offsetHeight}`);s.replaceChildren(...ut)}
@@ -249,13 +252,13 @@ function ritaBanor(){
   const rader=[...andringar].sort((a,b)=>(a.steg==='main')-(b.steg==='main')||plats(b.steg)-plats(a.steg)||(a.steg==='main'?b.ticket-a.ticket:a.ticket-b.ticket)),dolda=rader.length-12;
   $('flerbanor').hidden=dolda<1;$('flerbanor').textContent=allaBanor?'Visa färre':`Visa ${dolda} till`;if(!allaBanor)rader.length=Math.min(12,rader.length);
   $('banor').replaceChildren(...rader.map(a=>{
-    const p=plats(a.steg),klar=a.steg==='main',b=el('button',null,'bana'),namn=el('span'),ror=el('span',null,'ror'),kor=nu?.arbetar&&nu.ticket===a.ticket,rod=a.steg==='kontroll'&&a.kontroll==='röd';
+    const p=plats(a.steg),klar=a.steg==='main',b=el('button',null,'bana'),namn=el('span'),ror=el('span',null,'ror'),kor=nu?.arbetar&&nu.ticket===a.ticket,rod=i=>i===3&&rodaTester(a)||i===6&&rodKontroll(a);
     b.dataset.ticket=a.ticket;b.setAttribute('aria-pressed',valt()===a.ticket);b.onclick=()=>valj(a.ticket);
     namn.append(el('b','#'+a.ticket),el('span',a.titel||'','titel'));ror.setAttribute('aria-hidden','true');
     STEG.forEach((_,i)=>{if(i)ror.append(el('i',null,i<=p?'full'+(klar?'':' ror-sig'):''));
-      ror.append(el('span',i<p||klar?'✓':i===p?(rod?'✕':kor?'●':''):'',i<p||klar?'klar':i===p?(rod?'rod':kor?'har':'klar'):''))});
-    const lage=klar?'Klar i main':rod?'Kontroll röd':kor?stegnamn(a.steg)+' pågår':a.steg==='ticket'?'Väntar i kön':a.kontroll&&a.steg==='kontroll'?'Kontroll '+a.kontroll:stegnamn(a.steg)+' klar';
-    b.append(namn,ror,el('span',lage,rod?'fel':''));return b}))}
+      ror.append(el('span',rod(i)?'✕':i<p||klar?'✓':i===p&&kor?'●':'',rod(i)?'rod':i<p||klar?'klar':i===p?(kor?'har':'klar'):''))});
+    const lage=klar?'Klar i main':rod(6)?'Kontroll röd':rod(3)?'Tester röda':kor?stegnamn(a.steg)+' pågår':a.steg==='ticket'?'Väntar i kön':a.kontroll&&a.steg==='kontroll'?'Kontroll '+a.kontroll:stegnamn(a.steg)+' klar';
+    b.append(namn,ror,el('span',lage,rod(3)||rod(6)?'fel':''));return b}))}
 
 function ritaTrad(){
   const s=$('trad'),w=s.clientWidth||320,klara=andringar.filter(a=>a.steg==='main').sort((a,b)=>a.ticket-b.ticket).slice(-4);
@@ -325,7 +328,7 @@ function tid(){if(nu?.repris){$('farsk').textContent='Repris från '+klocka(nu.r
   $('farsk').textContent=(gammal?'Ingen kontakt just nu. ':'')+(m<1?'Uppdaterad nyss':m<60?`Uppdaterad för ${m} min sedan`:'Uppdaterad '+klocka(nu.uppdaterad))}
 
 function rita(){
-  const lada=andringar.map(a=>[a.ticket,a.steg,a.titel,a.kontroll,a.commit,a.pr,a.bas]),puls=[nu?.arbetar,nu?.ticket,nu?.steg];
+  const lada=andringar.map(a=>[a.ticket,a.steg,a.titel,a.kontroll,a.commit,a.pr,a.bas,a.tester]),puls=[nu?.arbetar,nu?.ticket,nu?.steg];
   $('spela').hidden=!live.logg.length;$('spela').textContent=repris?'Stoppa reprisen':'Spela upp flödet';
   ritaNu();omNytt('scen',[andringar,puls,valt()],ritaScen);omNytt('matare',[andringar,puls,valt(),logg,nu],ritaMatare);omNytt('banor',[lada,puls,valt(),allaBanor],ritaBanor);
   omNytt('trad',[lada,puls,$('trad').clientWidth],ritaTrad);omNytt('spar',[andringar,valt()],ritaSpar);omNytt('logg',[logg,valt()],ritaLogg)}
