@@ -40,8 +40,8 @@ async function oppna(data, bredd = 1280) {
     const dok = (x) => ({ exists: x != null, data: () => x, metadata: { fromCache: false } });
     const svar = { "fabrik/nu": dok, andringar: (l) => ({ docs: l.map(dok), metadata: { fromCache: false } }) };
     svar.logg = svar.andringar;
-    const ref = (p) => ({ orderBy: () => ref(p), limit: () => ref(p),
-      onSnapshot: (f) => { lyssnare[p] = f; f(svar[p](d[p])); } });
+    const ref = (p, n) => ({ orderBy: () => ref(p, n), limit: (m) => ref(p, m),
+      onSnapshot: (f) => { lyssnare[p] = f; f(svar[p](n ? d[p].slice(0, n) : d[p])); } });
     window.andra = (p, v) => lyssnare[p](svar[p](v));
     window.claude = { use: async (n) => (n === "db" ? { doc: ref, collection: ref } : null) };
   }, data);
@@ -352,6 +352,29 @@ test("pipelinen och trädet följer ordningen som ändringarna slogs ihop", asyn
     klar(22, "2027-01-01T09:00:00Z"), klar(23, "2027-01-02T09:00:00Z"), klar(3, undefined)] });
   assert.deepEqual(await sida.locator(".bana").evaluateAll((l) => l.map((e) => +e.dataset.ticket)), [9, 23, 22, 21, 10, 3]);
   assert.deepEqual(await sida.locator("#trad text").allTextContents(), ["main", "#21", "#22", "#23", "#9"]);
+});
+
+test("tiden och reprisen stämmer när loggen är lång", async () => {
+  const STEG = ["ticket", "kod", "test", "commit", "kontroll", "main"];
+  const logg = (antal) => Array.from({ length: antal * 6 }, (_, i) => ({ ticket: Math.floor(i / 6) + 1, steg: STEG[i % 6],
+    tid: new Date(Date.UTC(2026, 11, 1) + Math.floor(i / 6) * 36e5 + (i % 6) * 42e4).toISOString(), vad: `${Math.floor(i / 6) + 1} ${STEG[i % 6]}` })).reverse();
+  const klara = (antal) => Array.from({ length: antal }, (_, i) => ({ ...ANDRINGAR[0], ticket: i + 1, steg: "main" }));
+  const tid = () => sida.locator("#matare > div").last().textContent();
+  await oppna({ "fabrik/nu": { ...NU, arbetar: false, ticket: 1, steg: "main" }, andringar: klara(12), logg: logg(12) });
+  assert.equal(await tid(), "Tid35 min");
+  assert.equal(await sida.locator("#logg li").count(), 60);
+  assert.equal(await text("#flerlogg"), "Visa 12 äldre");
+  await sida.click("#flerlogg");
+  assert.equal(await sida.locator("#logg li").count(), 72);
+  assert.equal(await sida.locator("#avkortad").isHidden(), true);
+  await sida.clock.install();
+  await sida.click("#spela");
+  assert.equal(await text("#rubrik"), "1 ticket");
+  await sida.clock.runFor(95e3);
+  assert.equal(await text("#spela"), "Spela upp flödet");
+  await oppna({ "fabrik/nu": { ...NU, arbetar: false, ticket: 1, steg: "main" }, andringar: klara(84), logg: logg(84).concat() });
+  assert.equal(await tid(), "Tid–");
+  assert.equal(await sida.locator("#avkortad").isHidden(), false);
 });
 
 test("ryms på mobil och i smal ruta utan att rulla i sidled", async () => {
