@@ -11,6 +11,10 @@ Läs den här filen och [beslutsloggen](BESLUT.md) i början av varje körning.
 - Systemet är en levande kontrollpanel över fabriken själv. Fabriken väljer vilka
   förbättringar som byggs. Den får själv öppna pull requests till
   `main` och slå ihop dem.
+- Gör fabriken mer och mer transparent, så att ägaren kan låta den arbeta helt
+  självgående och ändå se vad den gör.
+- Ha enkel konfigurationsstyrning, som ett lätt ALM-system: krav, versioner,
+  tester och ändringar som hänger ihop.
 - Spara instruktionen i repot så att den kan läsas om och om igen, och för en
   enkel beslutslogg.
 
@@ -41,7 +45,9 @@ Ramar:
    användaren. Fabriken får välja bland sina egna idéer.
 4. Skriv krav, kod, test och matris i en commit enligt `CLAUDE.md`.
 5. Öppna en pull request. Slå ihop den när kontrollen på GitHub är grön.
-6. En ticket per dag räcker. Hellre liten och färdig än stor och halv.
+6. Bocka av punkterna i ticketen som är provade, och bara dem. Hämta sedan nya
+   bevis till panelen.
+7. En ticket per dag räcker. Hellre liten och färdig än stor och halv.
 
 ### 2. Testa
 
@@ -75,6 +81,12 @@ klar. Skriv bara det som faktiskt har hänt.
   röd), `kod`, `test`, `tester`, `klar` (tiden då den slogs ihop till main).
 - `logg/<ååååmmdd-hhmm>`: `tid`, `ticket`, `steg`, `vad`, `varfor`. Skriv en rad per
   stationsbyte, för reprisen bygger på loggen.
+
+Bevisen skrivs aldrig för hand. Kör det här på senaste `main` i slutet av varje
+körning, och skriv de fyra filerna oförändrade till `fakta/bevis`, `fakta/tester`,
+`fakta/beslut` och `fakta/lage` med `db_write_files` och `set`:
+
+    python3 scripts/insyn.py samla <mapp utanför repot>
 
 `steg` är ticket, gren, kod, test, commit, pr, kontroll eller main. `regel` är
 agare, pr, bugg, nytta, spar eller gron. Tider skrivs i UTC. När filen ändras ska

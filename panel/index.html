@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="sv">
-<!-- @krav KRAV-005 -->
+<!-- @krav KRAV-005, KRAV-006 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -52,6 +52,11 @@ button,.knapp{font:600 16px Rajdhani,sans-serif;letter-spacing:.04em;min-height:
 .dom{border:1px solid var(--guld);border-radius:6px;padding:9px 4px;width:100%;text-align:center;font-size:15px;margin-top:auto;box-shadow:0 0 14px #ffc23d44}.grind.oppen .dom{background:var(--guld);color:#171204}.grind.rod .dom{border-color:var(--larm);color:var(--larm)}
 .rader{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}.rader li{display:grid;grid-template-columns:20px 1fr;gap:6px}.rader li.ok::before{content:"✓";color:#04140b;background:var(--bra);border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}.rader li::before{content:"○";color:#7f9be0}.rader li.nej::before{content:"✕";color:var(--larm)}
 .bot{display:flex;align-items:center;gap:8px;font-size:15px}.bot svg{width:26px;color:var(--cyan)}.bot span+span{border:1px solid #2a4c96;border-radius:99px;padding:0 8px;font-size:13px}
+.dov{color:var(--dim)}p.dov{margin:0 0 14px}p.kalla{margin:16px 0 0;font-size:15px}#hinder{margin-top:12px;font-size:16px}#hinder:empty{display:none}
+.bevis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}.bevis h3,.svit summary{font:600 19px Rajdhani,sans-serif;letter-spacing:.03em}.bevis h3{margin:0 0 10px}.bevis .rader{font-size:16px;gap:10px}
+.diff{list-style:none;margin:0;padding:0;display:grid;gap:12px}.diff li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;overflow-wrap:anywhere}.diff .antal{font:14px/1.6 "JetBrains Mono",Consolas,monospace;white-space:nowrap}.stapel{grid-column:1/-1;height:8px;display:flex;gap:2px;background:#14233f}.stapel i{min-width:3px;box-shadow:0 0 8px currentColor;background:currentColor;transform-origin:0 0;animation:vax .6s ease-out backwards}@keyframes vax{from{transform:scaleX(0)}}
+.svit{border-top:1px solid var(--line);padding:12px 0}.svit summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;overflow-wrap:anywhere}.svit summary::before{content:"▸";color:var(--cyan)}.svit[open] summary::before{content:"▾"}.rutor{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 200px}.rutor i{width:12px;height:12px;border-radius:2px;background:var(--bra);box-shadow:0 0 6px #5fe39a88}.rutor .nej{background:var(--larm);box-shadow:0 0 8px var(--larm)}
+.svit ul{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:32px}.lista{list-style:none;margin:0;padding:0}.lista li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.lista p{margin:2px 0 0}#flermisstag{margin-top:8px}
 .motto{grid-column:1/-1;justify-self:center;margin-top:26px;border:1px solid #2f6f86;border-radius:6px;padding:8px 26px;display:flex;align-items:center;gap:22px;color:#9fd9e0;font-size:18px;background:#040d1b}.motto svg{width:40px;color:var(--cyan)}
 .logik{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px}
 .tankar{margin:0;display:grid;gap:18px}.tankar dt{color:var(--dim)}.tankar dd{margin:0;font-size:18px;max-width:62ch}
@@ -94,7 +99,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;fon
   </div></div>
 </section>
 
-<section class="band nulage"><div class="in"><h2 id="rubrik">Startar fabriken</h2><p id="lage">Panelen hämtar senaste läget.</p></div></section>
+<section class="band nulage"><div class="in"><h2 id="rubrik">Startar fabriken</h2><p id="lage">Panelen hämtar senaste läget.</p><ul class="rader" id="hinder" aria-label="Vad som blockerar"></ul></div></section>
 
 <section class="band gra"><div class="in">
   <h2>En pipeline per ändring</h2>
@@ -103,7 +108,17 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;fon
   <button id="flerbanor" hidden></button>
 </div></section>
 
-<section class="band"><div class="in logik">
+<section class="band" id="bevis" hidden><div class="in">
+  <h2 id="bevisrubrik">Bevis</h2><p class="dov" id="bevisom"></p>
+  <div class="bevis">
+    <div><h3 id="kritrubrik">Skulle uppfylla</h3><ul class="rader" id="krit"></ul></div>
+    <div><h3 id="diffrubrik">Ändrade rader</h3><ul class="diff" id="diff"></ul></div>
+    <div><h3>Kontrollerat</h3><ul class="rader" id="kollat"></ul></div>
+  </div>
+  <p class="dov kalla"></p>
+</div></section>
+
+<section class="band gra"><div class="in logik">
   <div><h2>Så tänker fabriken nu</h2><dl class="tankar">
     <div><dt>Gör</dt><dd id="vad">–</dd></div>
     <div><dt>Varför</dt><dd id="varfor">–</dd></div>
@@ -111,15 +126,21 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;fon
   <div><h2>Reglerna den följer</h2><ol class="regler" id="regler"></ol></div>
 </div></section>
 
-<section class="band gra"><div class="in">
+<section class="band"><div class="in">
   <h2>Grenarna i git</h2>
   <svg id="trad" role="img"></svg>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band gra"><div class="in">
   <div class="rad"><h2>Spårbarhet per ändring</h2><button id="alla" hidden>Visa alla ändringar</button></div>
   <table class="stack"><thead><tr><th>Ticket</th><th>Krav</th><th>Gren och commit</th><th>Kod</th><th>Test</th><th>Läge</th></tr></thead><tbody id="spar"></tbody></table>
 </div></section>
+
+<section class="band fakta" id="tester" hidden><div class="in"><h2>Alla tester</h2><p class="dov" id="testlage"></p><div id="sviter"></div></div></section>
+
+<section class="band gra fakta" id="misstag" hidden><div class="in"><h2>Misstag och vad som gjordes</h2><p class="dov" id="misstagslage"></p><ul class="lista" id="misstagen"></ul><button id="flermisstag" hidden></button></div></section>
+
+<section class="band fakta" id="beslut" hidden><div class="in"><h2>Beslut</h2><ul class="lista" id="besluten"></ul><p class="dov kalla"></p></div></section>
 
 <section class="band gra"><div class="in"><h2>Vad som har hänt</h2><ol class="logg" id="logg"></ol><button id="flerlogg" hidden></button><p id="avkortad" hidden>Panelen hämtar de 500 senaste händelserna. Äldre finns inte med här, i mätarna eller i reprisen.</p></div></section>
 </main>
@@ -160,7 +181,7 @@ const stilla=matchMedia('(prefers-reduced-motion:reduce)');
 // Så många händelser hämtas, och så många visas innan man ber om fler.
 const GRANS=500,RADER=60;
 const avkortad=()=>live.logg.length>=GRANS;
-const live={nu:null,andringar:[],logg:[]};
+const live={nu:null,andringar:[],logg:[],fakta:{}};
 let nu=null,andringar=[],logg=[],vald=null,gammal=false,repris=0;
 
 // Ritar bara om när något har ändrats, så att pågående rörelser inte avbryts.
@@ -289,6 +310,53 @@ function ritaTrad(){
       sv('text',{x:x+18,y:y+16,class:'dov'},a.pr&&plats(a.steg)>=5?`Pull request ${a.pr}${a.kontroll?', '+a.kontroll:''}`:varm?stegnamn(a.steg)+' pågår':'Väntar på sin tur'))});
   s.replaceChildren(...ut,...linjer,...prickar)}
 
+const langd=ms=>{const m=Math.max(0,Math.round(ms/6e4));return m<1?'under 1 min':m<120?m+' min':m<2880?Math.round(m/60)+' h':Math.round(m/1440)+' dagar'};
+const punkt=(ok,...delar)=>{const li=el('li',null,ok===true?'ok':ok===false?'nej':''),s=el('span');s.append(...delar);li.append(s);return li};
+const hamtat=f=>`Hämtat av skript från git, GitHub och testkörningen ${klocka(f.tid)}, commit ${f.commit}${f.andrad?' med osparade ändringar':''}.`;
+
+// Räknas ut från ändringarnas verkliga läge. Tiden räknas från den senaste händelsen på ticketen.
+function ritaHinder(){
+  const hinder=repris?[]:andringar.flatMap(a=>{const text=rodKontroll(a)?`Kontrollen är röd för #${a.ticket}`:a.steg==='kontroll'&&a.kontroll==='köar'?`#${a.ticket} väntar på kontrollen hos GitHub`:a.steg!=='main'&&rodaTester(a)?`#${a.ticket} har röda tester`:null;
+    if(!text)return[];const sedan=new Date(logg.find(l=>l.ticket===a.ticket)?.tid);return[punkt(a.kontroll==='köar'?null:false,text+(isNaN(sedan)?'.':` sedan ${langd(Date.now()-sedan)}.`))]});
+  $('hinder').replaceChildren(...(hinder.length||repris||!andringar.length?hinder:[punkt(true,'Inget blockerar just nu.')]))}
+
+// Bevisen är hämtade av ett skript och jämförs med det fabriken själv har skrivit i panelen.
+function ritaBevis(){
+  const a=iFokus(),f=live.fakta.bevis,b=a&&f?.andringar?.[a.ticket];$('bevis').hidden=!b||!!repris&&a.steg!=='main';if(!b)return;
+  $('bevisrubrik').textContent='Bevis för #'+a.ticket;
+  $('bevisom').textContent=`Beställd ${klocka(b.skapad)}`+(b.tid?`, inne i main ${klocka(b.tid)}. Det tog ${langd(new Date(b.tid)-new Date(b.skapad))}.`:'. Inte inne i main än.');
+  const k=lista(b.kriterier),filer=lista(b.filer),summa=s=>filer.reduce((n,x)=>n+(x[s]||0),0),mest=Math.max(1,...filer.map(x=>(x.plus||0)+(x.minus||0)));
+  $('kritrubrik').textContent=k.length?`Skulle uppfylla: ${k.filter(x=>x.klar).length} av ${k.length} avbockade`:'Skulle uppfylla';
+  $('krit').replaceChildren(...(k.length?k.map(x=>punkt(x.klar||null,x.text)):[punkt(null,'Ticketen har inga punkter att bocka av.')]));
+  $('diffrubrik').textContent=filer.length?`Ändrade rader: +${summa('plus')} −${summa('minus')}`:'Ändrade rader';
+  $('diff').replaceChildren(...(filer.length?filer.map(x=>{const li=el('li'),s=el('span',null,'stapel'),del=(n,farg)=>{if(!n)return;const i=el('i');i.style.cssText=`width:${n/mest*100}%;color:var(--${farg})`;s.append(i)};
+    s.setAttribute('aria-hidden','true');del(x.plus,'bra');del(x.minus,'larm');li.append(lank(x.fil.replace(/[/_]/g,'$&\u200b'),`/blob/${b.commit}/${x.fil}`),el('span',x.plus==null?'binär fil':`+${x.plus} −${x.minus}`,'antal'),s);return li}):[el('li','Inget är ändrat i main än.')]));
+  const rader=[b.commit?punkt(true,'En commit: ',lank(b.commit,'/commit/'+b.commit)):punkt(null,'Ingen commit i main än')];
+  rader.push(b.pr?punkt(true,'Sammanslagen: ',lank('pull request '+b.pr,'/pull/'+b.pr)):punkt(null,'Ingen sammanslagen pull request'));
+  rader.push(b.kontroll?punkt(b.kontroll.resultat==='success',b.kontroll.resultat==='success'?'Kontrollen var grön: ':`Kontrollen gav ${b.kontroll.resultat}: `,lank('körningen','/actions/runs/'+b.kontroll.id)):punkt(null,'Ingen kontroll hittad'));
+  if(b.commit&&a.steg==='main'){const lika=(!a.commit||b.commit.startsWith(a.commit)||a.commit.startsWith(b.commit))&&(!a.pr||a.pr===b.pr);
+    rader.push(punkt(lika,lika?'Panelen och git säger samma sak':`Panelen säger ${a.commit||'–'} och pull request ${a.pr||'–'}, men git säger ${b.commit} och ${b.pr||'–'}`))}
+  $('kollat').replaceChildren(...rader);document.querySelectorAll('.kalla').forEach(p=>p.textContent=hamtat(f))}
+
+let allaMisstag=false;
+$('flermisstag').onclick=()=>{allaMisstag=!allaMisstag;rita()};
+function ritaFakta(){
+  const{tester,lage,beslut}=live.fakta,visa=(id,ok)=>{$(id).hidden=!ok||!!repris;return ok};
+  if(visa('tester',tester)){
+    const alla=tester.sviter.flatMap(s=>s.tester),antal=l=>`${l.filter(t=>t.ok).length} av ${l.length} gröna`;
+    $('testlage').textContent=`${antal(alla)}, körda ${klocka(tester.tid)} på commit ${tester.commit}.`;$('testlage').className=alla.every(t=>t.ok)?'dov':'fel';
+    $('sviter').replaceChildren(...tester.sviter.map(s=>{const d=el('details',null,'svit'),sum=el('summary'),r=el('span',null,'rutor'),ul=el('ul',null,'rader'),rod=s.tester.some(t=>!t.ok);d.open=rod;
+      r.setAttribute('aria-hidden','true');r.append(...s.tester.map(t=>el('i',null,t.ok?'':'nej')));sum.append(el('span',s.fil),r,el('span',antal(s.tester),rod?'fel':'bra'));
+      ul.append(...[...s.tester].sort((x,y)=>x.ok-y.ok).map(t=>punkt(t.ok,t.namn)));d.append(sum,ul);return d}))}
+  if(visa('misstag',lage)){
+    const m=lista(lage.misstag),oppna=m.filter(x=>!x.rattad&&!x.bortvald),klara=m.filter(x=>x.rattad||x.bortvald),dolda=klara.length-5;
+    $('misstagslage').textContent=m.length?`${m.length} hittade, ${oppna.length} inte åtgärdade än.`:'Inga hittade än.';
+    $('flermisstag').hidden=dolda<1;$('flermisstag').textContent=allaMisstag?'Visa färre':`Visa ${dolda} till`;
+    $('misstagen').replaceChildren(...[...oppna,...klara.slice(0,allaMisstag?klara.length:5)].map(x=>{const li=el('li'),p=el('p',null,x.rattad||x.bortvald?'dov':'fel');
+      if(x.rattad)p.append(`Hittat ${klocka(x.hittad)}. Rättat ${klocka(x.rattad)}: ${x.atgard} (`,lank(x.commit,'/commit/'+x.commit),').');else p.textContent=`Hittat ${klocka(x.hittad)}. `+(x.bortvald?`Bortvalt ${klocka(x.bortvald)}, byggs inte.`:'Inte åtgärdat än.');
+      li.append(lank('#'+x.ticket,'/issues/'+x.ticket),' '+x.titel,p);return li}))}
+  if(visa('beslut',beslut))$('besluten').replaceChildren(...[...beslut.beslut].reverse().map(x=>{const li=el('li');li.append(el('b',x.nr+' '),x.beslut,el('p',`${x.varfor}. Beslutat ${x.datum} i ticket #${x.ticket}.`,'dov'));return li}))}
+
 // Spelar upp loggen från början. Det verkliga läget kommer tillbaka när reprisen är slut.
 // Tar bort det som inte hade hänt vid stationen s. Testerna räknas som klara först när commiten finns.
 function daLaget(a,s){const p=plats(s),fran=(n,v)=>p>=n?v:undefined;
@@ -344,11 +412,12 @@ function rita(){
   const lada=andringar.map(a=>[a.ticket,a.steg,a.titel,a.kontroll,a.commit,a.pr,a.bas,a.tester,a.klar]),puls=[nu?.arbetar,nu?.ticket,nu?.steg];
   $('spela').hidden=!live.logg.length;$('spela').textContent=repris?'Stoppa reprisen':'Spela upp flödet';
   ritaNu();omNytt('scen',[andringar,puls,valt()],ritaScen);omNytt('matare',[andringar,puls,valt(),logg,nu],ritaMatare);omNytt('banor',[lada,puls,valt(),allaBanor],ritaBanor);
-  omNytt('trad',[lada,puls,$('trad').clientWidth],ritaTrad);omNytt('spar',[andringar,valt()],ritaSpar);omNytt('logg',[logg,valt(),allaRader],ritaLogg)}
+  omNytt('trad',[lada,puls,$('trad').clientWidth],ritaTrad);omNytt('spar',[andringar,valt()],ritaSpar);omNytt('logg',[logg,valt(),allaRader],ritaLogg);
+  ritaHinder();omNytt('bevis',[andringar,puls,valt(),!!repris,live.fakta.bevis],ritaBevis);omNytt('fakta',[live.fakta,!!repris,allaMisstag],ritaFakta)}
 $('spela').onclick=spela;
 const bredd=new ResizeObserver(()=>{omNytt('trad',['bredd',$('trad').clientWidth],ritaTrad);skala()});bredd.observe($('trad'));bredd.observe($('duk'));document.fonts?.ready.then(()=>{passaRubriker();skala()});
 $('alla').onclick=()=>{vald=null;rita()};
-rita();setInterval(tid,3e4);
+rita();setInterval(()=>{tid();ritaHinder()},3e4);
 
 (async()=>{
   const db=await window.claude?.use('db');
@@ -358,6 +427,7 @@ rita();setInterval(tid,3e4);
   const farsk=s=>{if(!s.metadata.fromCache){clearTimeout(timer);gammal=false}};
   db.doc('fabrik/nu').onSnapshot(s=>{farsk(s);if(s.exists)live.nu=s.data();else if(!s.metadata.fromCache){$('farsk').textContent='';$('rubrik').textContent='Fabriken har inte startat än'}visaLive()},tyst);
   db.collection('andringar').onSnapshot(s=>{farsk(s);live.andringar=s.docs.map(d=>d.data());visaLive()},tyst);
+  db.collection('fakta').onSnapshot(s=>{live.fakta=Object.fromEntries(s.docs.map(d=>[d.data().typ,d.data()]));visaLive()},tyst);
   db.collection('logg').orderBy('tid','desc').limit(GRANS).onSnapshot(s=>{farsk(s);live.logg=s.docs.map(d=>d.data());visaLive()},tyst);
 })();
 (async()=>{
